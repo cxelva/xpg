@@ -6,7 +6,7 @@
   "sites": [
     {
       "key": "豆瓣",
-      "name": "🍎小苹果影视  终身版，不更新！",
+      "name": "🍎小苹果影视    ",
       "type": 3,
       "api": "csp_Douban",
       "searchable": 0
