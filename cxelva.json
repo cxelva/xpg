@@ -874,50 +874,6 @@
       "ext": "./lib/巴士动漫.json"
     }, 
     {
-      "name": "🎬豪堪🔹短剧",
-      "key": "HHkk",
-      "type": 3,
-      "api": "csp_HHkkAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "genre": "shortdrama",
-      "jar": "./lib/dg.png"
-    },
-    {
-      "name": "🎬拜拜🔹短剧",
-      "key": "Bddj",
-      "type": 3,
-      "api": "csp_BddjAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "genre": "shortdrama",
-      "jar": "./lib/dg.png"
-    },
-    {
-      "name": "🎬围观🔹短剧",
-      "key": "Wgdj",
-      "type": 3,
-      "api": "csp_WgdjAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "genre": "shortdrama",
-      "jar": "./lib/dg.png"
-    },
-    {
-      "name": "🎬喵喵🔹短剧",
-      "key": "Qmdj",
-      "type": 3,
-      "api": "csp_QmdjAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "genre": "shortdrama",
-      "jar": "./lib/dg.png"
-    },
-    {
       "key": "哔哩合集",
       "name": "🍎哔哩🔹合集",
       "type": 3,
