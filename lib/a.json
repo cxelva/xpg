@@ -4,16 +4,32 @@
   "logo": "https://s1.aigei.com/prevfiles/68f66953f939418b93cb63dd604cf560.gif?e=2051020800&token=P7S2Xpzfz11vAkASLTkfHN7Fw-oOZBecqeJaxypL:zQuZVbKvUMUYt39j8bSGJnsj__k=",
   "sites": [
 	   {
-      "key": "✨高清SEX国产",
-      "name": "🔞传播后果自负！ 视频没有弹出来，点我换源！",
-      "type": 3,
-      "playerType": 2,
-      "api": "csp_XBPQ",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "./a/高清SEX国产.js"
-    },
+            "key": "色花堂",
+            "name": "🔞传播后果自负！ 视频没有弹出来，点我换源！",
+            "type": 3,
+            "api": "./a/色花堂.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+	   {
+            "key": "51黑料网",
+            "name": "🔞51黑料网",
+            "type": 3,
+            "api": "./a/51黑料网.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+         {
+            "key": "花千骨AV",
+            "name": "🔞花千骨AV",
+            "type": 3,
+            "api": "./a/花千骨AV.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
 	  	  	  {
       "key": "8x8x_spider",
       "name": "🔞8x8x",
@@ -34,15 +50,16 @@
       "filterable": 1,
       "changeable": 1
     },
-	  	  {
-      "key": "8x8x_spider",
-      "name": "🔞8x8x",
+	  	 {
+      "key": "✨高清SEX国产",
+      "name": "🔞高清SEX国产",
       "type": 3,
-      "api": "./a/8x8x_spider.py",
+      "playerType": 2,
+      "api": "csp_XBPQ",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "changeable": 1
+      "ext": "./a/高清SEX国产.js"
     },
 	   {
       "key": "推特",
