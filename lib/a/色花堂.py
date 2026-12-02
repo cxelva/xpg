@@ -131,7 +131,7 @@ class Spider:
 
     def __init__(self):
         self.site = "https://admire.vexnulaa.cc"
-        self.name = "色花堂"
+        self.name = "🔞甜片社"
         self.header = {
             "User-Agent": "Mozilla/5.0 (Linux; Android 13; SM-S9080) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
             "Referer": self.site + "/",
