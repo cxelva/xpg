@@ -37,15 +37,28 @@
       "quickSearch": 1,
       "filterable": 1
     },
-	   {
-            "key": "瓜子┃4K",
-            "name": "🍎瓜子🔹影视",
-            "type": 3,
-            "api": "./py/瓜子影视.py",
-            "filterable": 1,
-            "quickSearch": 1,
-            "searchable": 1
-        },
+	          {
+      "name": "🍎融融🔹影视",
+      "key": "经典🔹推荐",
+      "type": 3,
+      "api": "csp_XxxgAmns",
+      "jar": "https://fastlink.cokey.xyz/f/L93ASE/wo.png"
+      "searchable": 0,
+      "quickSearch": 0,
+      "changeable": 0,
+      "ext": "Xxxg"
+    },
+	      {
+      "name": "🍎瓜子🔹秒播",
+      "key": "Guazi",
+      "type": 3,
+      "api": "csp_GuaziAmns",
+      "jar": "https://fastlink.cokey.xyz/f/L93ASE/wo.png"
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "ext": "Guazi"
+    },
 	  	    {
       "key": "热播影视",
       "name": "🍎热播🔹APP",
@@ -149,16 +162,6 @@
             "name": "🍎咕噜🔹4k",
             "type": 3,
             "api": "./py/咕噜.py",
-            "filterable": 1,
-            "quickSearch": 1,
-            "searchable": 1,
-            "switchable": 1
-        },
-	  {
-            "key": "山楂影院",
-            "name": "🍎山楂🔹4k",
-            "type": 3,
-            "api": "./py/山楂.py",
             "filterable": 1,
             "quickSearch": 1,
             "searchable": 1,
