@@ -1,10 +1,10 @@
-name: Auto Update VIP Countdown
+name: 自动更新VIP倒计时
 
 on:
   schedule:
-    # 每天 UTC 16:05 运行（即北京时间每天 00:05 自动减 1 天）
+    # 每天 UTC 16:05 运行（北京时间每天 00:05）
     - cron: '5 16 * * *'
-  workflow_dispatch: # 允许你在网页端手动点按钮立即测试
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -21,13 +21,16 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run update script
+      - name: 运行更新脚本
         run: python update.py
 
-      - name: Commit and push if changed
+      - name: 如果有更改，请提交并推送
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add cxelva.json
-          git diff --staged --quiet || git commit -m "chore: update vip countdown"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update vip countdown"
+            git pull --rebase origin main
+            git push
+          fi
