@@ -5,7 +5,7 @@
   "sites": [
     {
       "key": "豆瓣",
-      "name": "🍎小苹果影视                    会员倒期时间： {{VIP_DAYS}}天",
+      "name": "🍎小苹果影视                    会员倒期时间： 869天",
       "type": 3,
       "api": "csp_Douban",
       "searchable": 0
