@@ -13,7 +13,7 @@ passed_days = (today - start_date).days
 remaining_days = max(0, initial_days - passed_days)
 
 # 4. 读取模板并生成最终 JSON
-with open("template.json", "r", encoding="utf-8") as f:
+with open("cxelva.json", "r", encoding="utf-8") as f:
     content = f.read()
 
 output = content.replace("{{VIP_DAYS}}", str(remaining_days))
