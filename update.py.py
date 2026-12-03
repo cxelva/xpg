@@ -18,7 +18,7 @@ with open("template.json", "r", encoding="utf-8") as f:
 
 output = content.replace("{{VIP_DAYS}}", str(remaining_days))
 
-with open("config.json", "w", encoding="utf-8") as f:
+with open("cxelva.json", "w", encoding="utf-8") as f:
     f.write(output)
 
 print(f"已更新：会员倒期时间 {remaining_days} 天")
