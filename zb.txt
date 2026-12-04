@@ -1,159 +1,205 @@
 🍎央视,#genre#
+CCTV1综合,https://tv.5gshangwang.cn/608807420
 CCTV1综合,http://113.98.11.46:3000/608807420
 CCTV1综合,http://mg.cttv.vip/migu.php?pid=608807420
 
+CCTV2财经,https://tv.5gshangwang.cn/631780532
 CCTV2财经,http://113.98.11.46:3000/631780532
 CCTV2财经,http://mg.cttv.vip/migu.php?pid=631780532
 
+CCTV3综艺,https://tv.5gshangwang.cn/624878271
 CCTV3综艺,http://113.98.11.46:3000/624878271
 CCTV3综艺,http://mg.cttv.vip/migu.php?pid=624878271
 
 
+CCTV4中文国际,https://tv.5gshangwang.cn/631780421
 CCTV4中文国际,http://113.98.11.46:3000/631780421
 CCTV4中文国际,http://mg.cttv.vip/migu.php?pid=631780421
 
-
+CCTV5体育,https://tv.5gshangwang.cn/641886683
 CCTV5体育,http://113.98.11.46:3000/641886683
 CCTV5体育,http://mg.cttv.vip/migu.php?pid=641886683
 
-
+CCTV5+体育赛事,https://tv.5gshangwang.cn/641886773
 CCTV5+体育赛事,http://113.98.11.46:3000/641886773
 CCTV5+体育赛事,http://mg.cttv.vip/migu.php?pid=641886773
 
-
+CCTV6电影,https://tv.5gshangwang.cn/624878396
 CCTV6电影,http://113.98.11.46:3000/624878396
 CCTV6电影,http://mg.cttv.vip/migu.php?pid=624878396
 
-
+CCTV7国防军事,https://tv.5gshangwang.cn/673168121
 CCTV7国防军事,http://113.98.11.46:3000/673168121
 CCTV7国防军事,http://mg.cttv.vip/migu.php?pid=673168121
 
-
+CCTV8电视剧,https://tv.5gshangwang.cn/624878356
 CCTV8电视剧,http://113.98.11.46:3000/624878356
 CCTV8电视剧,http://mg.cttv.vip/migu.php?pid=624878356
 
-
+CCTV9纪录,https://tv.5gshangwang.cn/673168140
 CCTV9纪录,http://113.98.11.46:3000/673168140
 CCTV9纪录,http://mg.cttv.vip/migu.php?pid=673168140
 
-
+CCTV10科教,https://tv.5gshangwang.cn/624878405
 CCTV10科教,http://113.98.11.46:3000/624878405
 CCTV10科教,http://mg.cttv.vip/migu.php?pid=624878405
 
-
+CCTV11戏曲,https://tv.5gshangwang.cn/667987558
 CCTV11戏曲,http://113.98.11.46:3000/667987558
 CCTV11戏曲,http://mg.cttv.vip/migu.php?pid=667987558
 
-
+CCTV12社会与法,https://tv.5gshangwang.cn/673168185
 CCTV12社会与法,http://113.98.11.46:3000/673168185
 CCTV12社会与法,http://mg.cttv.vip/migu.php?pid=673168185
 
-
+CCTV13新闻,https://tv.5gshangwang.cn/608807423
 CCTV13新闻,http://113.98.11.46:3000/608807423
 CCTV13新闻,http://mg.cttv.vip/migu.php?pid=608807423
 
-
+CCTV14少儿,https://tv.5gshangwang.cn/624878440
 CCTV14少儿,http://113.98.11.46:3000/624878440
 CCTV14少儿,http://mg.cttv.vip/migu.php?pid=624878440
 
-
+CCTV15音乐,https://tv.5gshangwang.cn/673168223
 CCTV15音乐,http://113.98.11.46:3000/673168223
 CCTV15音乐,http://mg.cttv.vip/migu.php?pid=673168223
 
-
+CCTV17农业农村,https://tv.5gshangwang.cn/673168256
 CCTV17农业农村,http://113.98.11.46:3000/673168256
 CCTV17农业农村,http://mg.cttv.vip/migu.php?pid=673168256
 
-
+CCTV4欧洲,https://tv.5gshangwang.cn/608807419
 CCTV4欧洲,http://113.98.11.46:3000/608807419
 CCTV4欧洲,http://mg.cttv.vip/migu.php?pid=608807419
 
+CCTV4美洲,https://tv.5gshangwang.cn/608807416
 CCTV4美洲,http://mg.cttv.vip/migu.php?pid=608807416
 
+CGTN外语纪录,https://tv.5gshangwang.cn/609006487
 CGTN外语纪录,http://113.98.11.46:3000/609006487
 CGTN外语纪录,http://mg.cttv.vip/migu.php?pid=609006487
 
+CGTN阿拉伯语,https://tv.5gshangwang.cn/609154345
 CGTN阿拉伯语,http://113.98.11.46:3000/609154345
 CGTN阿拉伯语,http://mg.cttv.vip/migu.php?pid=609154345
 
+CGTN西班牙语,https://tv.5gshangwang.cn/609006450
 CGTN法语,http://113.98.11.46:3000/609006476
 CGTN法语,http://mg.cttv.vip/migu.php?pid=609006476
 
+CGTN俄语,https://tv.5gshangwang.cn/609006446
+
+老故事,https://tv.5gshangwang.cn/884121956
 老故事,http://113.98.11.46:3000/884121956
 老故事,http://mg.cttv.vip/migu.php?pid=884121956
 
+发现之旅,https://tv.5gshangwang.cn/624878970
 发现之旅,http://113.98.11.46:3000/624878970
 发现之旅,http://mg.cttv.vip/migu.php?pid=624878970
 
 中学生,http://113.98.11.46:3000/708869532
 中学生,http://mg.cttv.vip/migu.php?pid=708869532
 
+CGTN,https://tv.5gshangwang.cn/609017205
 CGTN,http://113.98.11.46:3000/609017205
 CGTN,http://mg.cttv.vip/migu.php?pid=609017205
 
 🍎卫视,#genre#
+东方卫视,https://tv.5gshangwang.cn/651632648
 东方卫视,http://113.98.11.46:3000/651632648
 东方卫视,http://mg.cttv.vip/migu.php?pid=651632648
 东方卫视,https://bp-resource-dfl.bestv.cn/148/3/video.m3u8
+
+浙江卫视,https://ali-xwl.cztv.com/live/channel4k2160p.m3u8
+浙江卫视,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
+浙江卫视,http://61.138.99.166:10089/hls/63/index.m3u8
+浙江卫视,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
+
+江苏卫视,https://tv.5gshangwang.cn/623899368
+江苏卫视,http://www.frankgb.cn:4022/udp/239.49.8.16:9602
+江苏卫视,http://113.98.11.46:3000/623899368
+江苏卫视,http://mg.cttv.vip/migu.php?pid=623899368
+
 苏州4K,https://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8
+
+
 湖南卫视,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+湖南卫视,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+
 河北4K,https://event.pull.hebtv.com:443/live/live101.m3u8
 看东方4K,http://bp-resource-dfl.bestv.cn/148/3/video.m3u8
 南国都市4K,http://tencentplaygsm.gztv.com/live/nanguodushi.m3u8
 南国都市4K,http://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=140110ae3d6c936a77f94c4f4d85b0d3&txTime=18d57929bd4
-浙江卫视,https://ali-xwl.cztv.com/live/channel4k2160p.m3u8
-浙江卫视,http://61.138.99.166:10089/hls/63/index.m3u8
-浙江卫视,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
 
 
-江苏卫视,http://113.98.11.46:3000/623899368
-江苏卫视,http://mg.cttv.vip/migu.php?pid=623899368
+广东卫视,https://tv.5gshangwang.cn/608831231
 广东卫视,http://mg.cttv.vip/migu.php?pid=608831231
+
+北京卫视,https://tv.5gshangwang.cn/630287636
 北京卫视,http://mg.cttv.vip/migu.php?pid=630287636
 北京卫视,http://113.98.11.46:3000/630287636
 
+辽宁卫视,https://tv.5gshangwang.cn/630291707
 辽宁卫视,http://113.98.11.46:3000/630291707
 辽宁卫视,http://mg.cttv.vip/migu.php?pid=630291707
+
+河北卫视,https://tv.5gshangwang.cn/962042070
 河北卫视,http://mg.cttv.vip/migu.php?pid=962042070
 河北卫视,https://event.pull.hebtv.com:443/live/live101.m3u8
 河北卫视,http://113.98.11.46:3000/962042070
 
+江西卫视,https://tv.5gshangwang.cn/783847495
 江西卫视,http://113.98.11.46:3000/783847495
 江西卫视,http://mg.cttv.vip/migu.php?pid=783847495
 
+河南卫视,https://tv.5gshangwang.cn/790187291
 河南卫视,http://113.98.11.46:3000/790187291
 
+陕西卫视,https://tv.5gshangwang.cn/738910838
 陕西卫视,http://113.98.11.46:3000/738910838
-http://mg.cttv.vip/migu.php?pid=738910838
+陕西卫视,http://mg.cttv.vip/migu.php?pid=738910838
+
+大湾区卫视,https://tv.5gshangwang.cn/608917627
 大湾区卫视,http://113.98.11.46:3000/608917627
-http://mg.cttv.vip/migu.php?pid=608917627
+大湾区卫视,http://mg.cttv.vip/migu.php?pid=608917627
+
+湖北卫视,https://tv.5gshangwang.cn/947472496
 湖北卫视,http://113.98.11.46:3000/947472496
-http://mg.cttv.vip/migu.php?pid=947472496
+
+吉林卫视,https://tv.5gshangwang.cn/947472500
 吉林卫视,http://113.98.11.46:3000/947472500
-http://mg.cttv.vip/migu.php?pid=947472500
+
+青海卫视,https://tv.5gshangwang.cn/947472506
 青海卫视,http://113.98.11.46:3000/947472506
 青海卫视,http://mg.cttv.vip/migu.php?pid=947472506
+
+东南卫视,https://tv.5gshangwang.cn/849116810
 东南卫视,http://mg.cttv.vip/migu.php?pid=849116810
 
+海南卫视,https://tv.5gshangwang.cn/947472502
 海南卫视,http://113.98.11.46:3000/947472502
 
+海峡卫视,https://tv.5gshangwang.cn/849119120
 海峡卫视,http://113.98.11.46:3000/849119120
 
+中国农林卫视,https://tv.5gshangwang.cn/956904896
 中国农林卫视,http://113.98.11.46:3000/956904896
 
+兵团卫视,https://tv.5gshangwang.cn/956923145
 兵团卫视,http://mg.cttv.vip/migu.php?pid=956923145
 
+宁夏卫视,https://tv.5gshangwang.cn/738910535
 宁夏卫视,http://113.98.11.46:3000/738910535
 
+重庆卫视,https://tv.5gshangwang.cn/738910914
 重庆卫视,http://113.98.11.46:3000/738910914
 
+三沙卫视,https://tv.5gshangwang.cn/961023778
 三沙卫视,http://113.98.11.46:3000/961023778
 
+黑龙江卫视,https://tv.5gshangwang.cn/738906901
 黑龙江卫视,http://113.98.11.46:3000/738906901
-浙江卫视,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
-湖南卫视,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
 
-江苏卫视,http://www.frankgb.cn:4022/udp/239.49.8.16:9602
 
 北京卫视,http://www.frankgb.cn:4022/udp/239.49.8.11:9414
 东方卫视,http://www.frankgb.cn:4022/udp/239.49.8.17:9606
@@ -323,6 +369,55 @@ YBTV-2,https://srs.iybtv.cn/video/YBTV21/index.m3u8
 
 
 🍎浙江频道,#genre#
+浙江卫视,https://tv.5gshangwang.cn/relay/cztv-101.m3u8
+钱江都市,https://tv.5gshangwang.cn/relay/cztv-102.m3u8
+浙江经济生活,https://tv.5gshangwang.cn/relay/cztv-103.m3u8
+浙江教科影视,https://tv.5gshangwang.cn/relay/cztv-104.m3u8
+浙江民生休闲,https://tv.5gshangwang.cn/relay/cztv-106.m3u8
+浙江新闻,https://tv.5gshangwang.cn/relay/cztv-107.m3u8
+浙江少儿,https://tv.5gshangwang.cn/relay/cztv-108.m3u8
+浙江国际,https://tv.5gshangwang.cn/relay/cztv-110.m3u8
+之江纪录,https://tv.5gshangwang.cn/relay/cztv-112.m3u8
+杭州综合,https://tv.5gshangwang.cn/proxy/hangzhou-general.m3u8
+西湖明珠,https://tv.5gshangwang.cn/proxy/hangzhou-pearl.m3u8
+杭州生活,https://tv.5gshangwang.cn/proxy/hangzhou-life.m3u8
+杭州影视,https://tv.5gshangwang.cn/proxy/hangzhou-film.m3u8
+杭州青少体育,https://tv.5gshangwang.cn/proxy/hangzhou-youth.m3u8
+宁波新闻综合,https://tv.5gshangwang.cn/relay/ningbo-news.m3u8
+宁波经济生活,https://tv.5gshangwang.cn/relay/ningbo-economy.m3u8
+宁波都市文体,https://tv.5gshangwang.cn/relay/ningbo-city.m3u8
+宁波影视剧,https://tv.5gshangwang.cn/relay/ningbo-drama.m3u8
+嘉兴新闻综合,https://tv.5gshangwang.cn/relay/jiaxing-news.m3u8
+嘉兴文化影视,https://tv.5gshangwang.cn/relay/jiaxing-culture.m3u8
+嘉兴公共频道,https://tv.5gshangwang.cn/relay/jiaxing-public.m3u8
+天台和合频道,https://tv.5gshangwang.cn/relay/taizhou-tiantai-hehe.m3u8
+绍兴新闻综合,https://tv.5gshangwang.cn/relay/shaoxing-news.m3u8
+绍兴公共,https://tv.5gshangwang.cn/relay/shaoxing-public.m3u8
+绍兴文化影视,https://tv.5gshangwang.cn/relay/shaoxing-culture.m3u8
+东阳新闻综合,https://tv.5gshangwang.cn/proxy/zhejiang-local-dongyang.m3u8
+衢江综合,https://tv.5gshangwang.cn/proxy/zhejiang-local-qujiang.m3u8
+江山电视一套,https://tv.5gshangwang.cn/proxy/zhejiang-local-jiangshan.m3u8
+富阳新闻综合,https://tv.5gshangwang.cn/relay/gdy-1181-1482.m3u8
+临平新闻,https://tv.5gshangwang.cn/relay/gdy-2513-3767.m3u8
+建德综合,https://tv.5gshangwang.cn/relay/gdy-187-1176.m3u8
+乐清新闻,https://tv.5gshangwang.cn/relay/gdy-171-1356.m3u8
+永嘉新闻综合,https://tv.5gshangwang.cn/relay/gdy-1335-2768.m3u8
+仙居新闻综合,https://tv.5gshangwang.cn/relay/gdy-1603-2515.m3u8
+新昌新闻,https://tv.5gshangwang.cn/relay/gdy-1361-2840.m3u8
+新昌生活,https://tv.5gshangwang.cn/relay/gdy-1362-2840.m3u8
+奉化新闻综合,https://tv.5gshangwang.cn/relay/gdy-3152-3512.m3u8
+安吉新闻综合,https://tv.5gshangwang.cn/relay/gdy-1499-1253.m3u8
+金华新闻综合,https://tv.5gshangwang.cn/relay/gdy-3711-4099.m3u8
+义乌新闻,https://tv.5gshangwang.cn/relay/gdy-1796-3071.m3u8
+义乌商贸,https://tv.5gshangwang.cn/relay/gdy-2133-3071.m3u8
+义乌文艺,https://tv.5gshangwang.cn/relay/gdy-3090-3071.m3u8
+桐乡新闻综合,https://tv.5gshangwang.cn/relay/gdy-1511-1043.m3u8
+兰溪新闻综合,https://tv.5gshangwang.cn/relay/gdy-1185-1324.m3u8
+临安电视台,https://tv.5gshangwang.cn/relay/gdy-2747-3568.m3u8
+桐庐综合,https://tv.5gshangwang.cn/relay/gdy-3566-1163.m3u8
+慈溪新闻综合,https://tv.5gshangwang.cn/relay/gdy-3697-1346.m3u8
+永康新闻综合,https://tv.5gshangwang.cn/relay/gdy-4051-1358.m3u8
+永康华溪,https://tv.5gshangwang.cn/relay/gdy-4050-1358.m3u8
 浙江钱江,http://l.cztvcloud.com/channels/lantian/SXyuyao2/720p.m3u8$订阅源
 浙江钱江,https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8$订阅源
 浙江钱江,https://stream1.freetv.fun/zhe-jiang-qian-jiang-du-shi-5.ctv$订阅源
@@ -619,12 +714,15 @@ YBTV-2,https://srs.iybtv.cn/video/YBTV21/index.m3u8
 无锡经济,http://stream.thmz.com/wxtv5/sd/live.m3u8
 宜兴新闻综合,http://yixing-tv-ori-hls.jstv.com/yixing-tv-ori/yixing_xw.m3u8
 🍎CHC,#genre#
+CHC影迷电影,https://tv.5gshangwang.cn/952383261
 CHC影迷电影,http://17782331118.top:8188/rtp/235.254.198.248:7980
-CHC影迷电影,http://17782331118.top:8188/rtp/235.254.199.248:7980
+CHC家庭影院,https://tv.5gshangwang.cn/644368373
 CHC家庭影院,http://17782331118.top:8188/rtp/235.254.198.246:7980
-CHC家庭影院,http://17782331118.top:8188/rtp/235.254.199.246:7980
+CHC动作电影,https://tv.5gshangwang.cn/644368714
 CHC动作电影,http://17782331118.top:8188/rtp/235.254.198.247:7980
-CHC动作电影,http://17782331118.top:8188/rtp/235.254.199.247:7980
+
+
+
 
 🍎港·澳·台,#genre#
 [BD]cna,https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8$订阅源
