@@ -37,6 +37,21 @@
       "quickSearch": 1,
       "filterable": 1
     },
+	   {
+      "key": "🍎梨瓜",
+      "name": "🍎梨瓜🔹APP",
+      "type": 3,
+      "quickSearch": 1,
+      "api": "csp_AppGet",
+      "ext": {
+        "url": "",
+        "site": "./lib/getapi.txt",
+        "dataKey": "A9f3Zx7Qk2Lm8P1N",
+        "dataIv": "A9f3Zx7Qk2Lm8P1N",
+        "deviceId": "",
+        "version": ""
+      }
+    },
 	          {
       "name": "🍎融融🔹影视",
       "key": "经典🔹推荐",
