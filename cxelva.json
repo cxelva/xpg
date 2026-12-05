@@ -37,42 +37,16 @@
       "quickSearch": 1,
       "filterable": 1
     },
-	  {
-      "key": "🍎梨瓜",
-      "name": "🍎梨瓜🔹APP",
+	            {
+      "key": "cy_gz",
+      "name": "🍎瓜子🔹影视",
       "type": 3,
-      "quickSearch": 1,
-      "api": "csp_AppGet",
-      "ext": {
-        "url": "",
-        "site": "https://fastlink.cokey.xyz/f/48MVhK/getapi.txt",
-        "dataKey": "A9f3Zx7Qk2Lm8P1N",
-        "dataIv": "A9f3Zx7Qk2Lm8P1N",
-        "deviceId": "",
-        "version": ""
-      }
-    },
-	          {
-      "name": "🍎融融🔹影视",
-      "key": "经典🔹推荐",
-      "type": 3,
-      "api": "csp_XxxgAmns",
-      "jar": "https://fastlink.cokey.xyz/f/L93ASE/wo.png",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "ext": "Xxxg"
-    },
-	      {
-      "name": "🍎瓜子🔹秒播",
-      "key": "Guazi",
-      "type": 3,
-      "api": "csp_GuaziAmns",
-      "jar": "https://fastlink.cokey.xyz/f/L93ASE/wo.png",
+      "api": "csp_GZ",
+      "jar": "https://fastlink.cokey.xyz/f/Ol6OtM/tt.jar",
+      "group": "影视",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 1,
-      "ext": "Guazi"
+      "filterable": 1
     },
 	  	    {
       "key": "热播影视",
@@ -237,14 +211,20 @@
       "quickSearch": 1,
       "filterable": 1
     },
-	  	   {
-      "key": "人人影视",
-      "name": "🍎人人🔹影视",
+	   {
+      "key": "🍎梨瓜",
+      "name": "🍎梨瓜🔹APP",
       "type": 3,
-      "api": "./py/人人影视.py",
-      "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1
+      "api": "csp_AppGet",
+      "ext": {
+        "url": "",
+        "site": "https://fastlink.cokey.xyz/f/48MVhK/getapi.txt",
+        "dataKey": "A9f3Zx7Qk2Lm8P1N",
+        "dataIv": "A9f3Zx7Qk2Lm8P1N",
+        "deviceId": "",
+        "version": ""
+      }
     },
 	  	   {
       "key": "电影侠",
