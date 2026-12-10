@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import sys,re,json,base64
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 sys.path.append('..')
 try:
     from base.spider import Spider as _Base
@@ -18,30 +18,60 @@ except ImportError:
     _HAS_CFFI=False
     import requests as cr
 
-_H=[104,116,116,112,115,58,47,47,119,119,119,46,51,97,98,102,117,103,57,50,100,46,99,111,109]
-H=bytes(_H).decode()
+# 初始入口域名（会跳转到实际域名）
+_ENTRY=[104,116,116,112,115,58,47,47,119,119,119,46,51,97,98,102,117,103,57,50,100,46,99,111,109]
+ENTRY=bytes(_ENTRY).decode()
+H=ENTRY  # 运行时会更新为最终域名
 U="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 CATS={1:"大陆",2:"日韩",3:"欧美",4:"动漫",5:"三级"}
 TC=None
+_DEFAULT_BD="/os99tb"
 
-# ── 动态发现 body path ──
-def _discover_body(session):
-    """从 SPA 壳中提取 body 路径前缀, 失败返回默认值"""
+# ── 动态发现 host + body path ──
+def _discover(session):
+    """
+    从 SPA 壳中提取最终域名和 body 路径前缀。
+    优先读 data-body-url，其次解析 JS 里的 atob。
+    返回 (host, body_path)
+    """
+    global H
     try:
-        kw={"timeout":10}
+        kw={"timeout":12}
         if _HAS_CFFI:kw["impersonate"]="chrome120"
-        r=session.get(H+"/",**kw)
+        r=session.get(ENTRY+"/",**kw)
         r.raise_for_status()
-        js_name=re.search(r'src=/assets/(app\.[a-f0-9]+\.js)',r.text)
-        if not js_name:return"/cou345w"
-        r2=session.get(H+"/assets/"+js_name.group(1),**kw)
-        r2.raise_for_status()
-        seg=re.search(r'atob\("([^"]+)"\)',r2.text)
-        if not seg:return"/cou345w"
-        return"/"+base64.b64decode(seg.group(1)).decode()
+        # 跟随跳转后的最终域名
+        final=r.url if hasattr(r,"url") else ENTRY
+        parsed=urlparse(final)
+        host=f"{parsed.scheme}://{parsed.netloc}"
+        H=host  # 更新模块级 H，供 search 等使用
+
+        text=r.text
+        # 1) 优先 data-body-url（当前站点写法）
+        m=re.search(r'data-body-url=(/[^"\'\s>]*)',text)
+        if m:
+            bd=m.group(1).rstrip("/")
+            if bd:return host,bd
+
+        # 2) 回退：从 app.*.js 的 atob 解码
+        js_name=re.search(r'src=/assets/(app\.[a-f0-9]+\.js)',text)
+        if js_name:
+            r2=session.get(host+"/assets/"+js_name.group(1),**kw)
+            r2.raise_for_status()
+            seg=re.search(r'atob\("([^"]+)"\)',r2.text)
+            if seg:
+                try:
+                    path=base64.b64decode(seg.group(1)).decode().strip()
+                    if path:
+                        if not path.startswith("/"):path="/"+path
+                        return host,path.rstrip("/")
+                except Exception:
+                    pass
+        print(f"[8x8x] body discover fallback to {_DEFAULT_BD}")
+        return host,_DEFAULT_BD
     except Exception as e:
-        print(f"[8x8x] body discover failed: {e}, using default")
-        return"/cou345w"
+        print(f"[8x8x] discover failed: {e}, using default")
+        return ENTRY,_DEFAULT_BD
 
 
 class Spider(_Base):
@@ -49,16 +79,16 @@ class Spider(_Base):
         self._s=cr.Session()
         self._s.headers.update({"User-Agent":U,"Accept-Language":"zh-CN,zh;q=0.9"})
         self._s.verify=False
-        # ★ 动态发现 body path
-        self._bd=_discover_body(self._s)
-        print(f"[8x8x] body path: {self._bd}")
+        self._host,self._bd=_discover(self._s)
+        print(f"[8x8x] host={self._host} body={self._bd}")
 
     def getName(self):return"8x8x"
     def isVideoFormat(self,u):return".m3u8"in u or".mp4"in u
     def manualVideoCheck(self):return False
 
     def _get(self,url,timeout=15):
-        if not url.startswith("http"):url=H+self._bd+url
+        if not url.startswith("http"):
+            url=self._host+self._bd+url
         try:
             kw={"timeout":timeout}
             if _HAS_CFFI:kw["impersonate"]="chrome120"
@@ -66,7 +96,7 @@ class Spider(_Base):
             if hasattr(r,'encoding'):r.encoding='utf-8'
             return r.text
         except Exception as e:
-            print(f"[8x8x]GET {url[:60]} -> {e}")
+            print(f"[8x8x]GET {url[:80]} -> {e}")
             return""
 
     def _tags(self):
@@ -132,20 +162,21 @@ class Spider(_Base):
         return{"list":[{"vod_id":ids[0],"vod_name":title,"vod_pic":pic,"type_name":"","vod_year":"","vod_area":"","vod_remarks":"","vod_actor":"","vod_director":"","vod_content":"","vod_play_from":"$$$".join(pf),"vod_play_url":"$$$".join(pu)}]}
 
     def playerContent(self,flag,id,vipFlags=None):
-        if id and".m3u8"in id:return{"url":id,"header":json.dumps({"User-Agent":U,"Referer":H+"/"})}
+        if id and".m3u8"in id:return{"url":id,"header":json.dumps({"User-Agent":U,"Referer":self._host+"/"} )}
         d=self.detailContent([id])
         if d and d.get("list"):
             urls=d["list"][0].get("vod_play_url","").split("$$$")
             if urls:
                 first=urls[0]
                 if"$"in first:first=first.split("$",1)[1]
-                return{"url":first,"header":json.dumps({"User-Agent":U,"Referer":H+"/"})}
+                return{"url":first,"header":json.dumps({"User-Agent":U,"Referer":self._host+"/"} )}
         return{"url":""}
 
     def searchContent(self,key,quick=False,pg=1):
         try:
             pn=max(int(str(pg)),1)
-            url=f"{H}/api/search/video?keyword={quote(key)}&page={pn}"
+            # 搜索 API 在根路径，不需要 body path
+            url=f"{self._host}/api/search/video?keyword={quote(key)}&page={pn}"
             kw={"timeout":15}
             if _HAS_CFFI:kw["impersonate"]="chrome120"
             r=self._s.get(url,**kw);r.raise_for_status()
