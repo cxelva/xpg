@@ -23,16 +23,6 @@
             "quickSearch": 1,
             "filterable": 1
         },
-	  	  	  {
-      "key": "8x8x_spider",
-      "name": "🔞8x8x",
-      "type": 3,
-      "api": "./a/8x8x_spider.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
 	  	    {
       "key": "萝莉岛",
       "name": "🔞萝莉岛",
@@ -120,6 +110,16 @@
       "name": "🔞橙果短剧（翻墙）",
       "type": 3,
       "api": "./a/橙果.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+	    {
+      "key": "8x8x_spider",
+      "name": "🔞8x8x 翻墙",
+      "type": 3,
+      "api": "./a/8x8x_spider.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
