@@ -108,53 +108,50 @@ class Spider(BaseSpider):
         except: return url
 
     def homeContent(self, filter):
+        # 全部视频分类直接放到顶部
         classes = [
-            {"type_name": "视频", "type_id": "movie"},
+            {"type_name": "最新", "type_id": "149"},
+            {"type_name": "颜值女神", "type_id": "109"},
+            {"type_name": "乱伦", "type_id": "142"},
+            {"type_name": "黑料热点", "type_id": "143"},
+            {"type_name": "抖淫风", "type_id": "110"},
+            {"type_name": "福利姬", "type_id": "144"},
+            {"type_name": "学生", "type_id": "112"},
+            {"type_name": "明星", "type_id": "111"},
+            {"type_name": "猎奇", "type_id": "145"},
+            {"type_name": "潮喷", "type_id": "113"},
+            {"type_name": "自慰", "type_id": "114"},
+            {"type_name": "巨乳", "type_id": "115"},
+            {"type_name": "丝袜", "type_id": "116"},
+            {"type_name": "日本AV", "type_id": "117"},
+            {"type_name": "国产传媒", "type_id": "146"},
+            {"type_name": "欧美", "type_id": "118"},
+            {"type_name": "颜射", "type_id": "119"},
+            {"type_name": "P站", "type_id": "147"},
+            {"type_name": "彩虹", "type_id": "148"},
             {"type_name": "直播", "type_id": "live"}
         ]
 
-        filters = {"movie": [], "manhua": [], "book": [], "ysm": [], "anime": [], "tiktok": [], "live": []}
+        filters = {
+            "manhua": [],
+            "book": [],
+            "live": []
+        }
 
-        try:
-            m_data = self.api_req('movie/fenglei')
-            vals = []
-            if isinstance(m_data, list):
-                for i in m_data:
-                    if i.get('name') != '全部':
-                        vals.append({"n": i['name'], "v": str(i['id'])})
-            if vals:
-                filters["movie"].append({"key": "tid", "name": "分类", "value": vals})
-        except: pass
-
+        # 漫画筛选
         try:
             mh_data = self.api_req('manhua/fenglei')
             if isinstance(mh_data, list):
                 vals = []
                 for i in mh_data:
-                    if i.get('name') == '推荐': vals.insert(0, {"n": i['name'], "v": str(i['id'])})
-                    elif i.get('name') != '全部': vals.append({"n": i['name'], "v": str(i['id'])})
-                filters["manhua"].append({"key": "tid", "name": "分类", "value": vals})
-        except: pass
-
-        try:
-            b_data = self.api_req('book/fenglei/1')
-            if isinstance(b_data, list):
-                vals = [{"n": "全部", "v": ""}]
-                for i in b_data: vals.append({"n": i['name'], "v": str(i['id'])})
-                filters["book"].append({"key": "tid", "name": "分类", "value": vals})
-        except: pass
-
-        try:
-            dm_data = self.api_req('movie/fenglei_dm/hjm.ojbk')
-            vals = []
-            if isinstance(dm_data, list):
-                for i in dm_data:
                     if i.get('name') != '全部':
                         vals.append({"n": i['name'], "v": str(i['id'])})
-            if vals:
-                filters["anime"].append({"key": "tid", "name": "分类", "value": vals})
-        except: pass
+                if vals:
+                    filters["manhua"].append({"key": "tid", "name": "分类", "value": vals})
+        except:
+            pass
 
+        # 直播分区
         filters["live"].append({
             "key": "tid",
             "name": "分区",
@@ -171,162 +168,168 @@ class Spider(BaseSpider):
         return {'class': classes, 'filters': filters}
 
     def homeVideoContent(self):
-        return self.categoryContent("movie", "1", None, {})
+        return self.categoryContent("149", "1", None, {})
 
     def categoryContent(self, tid, pg, filter, extend):
         videos = []
         pg_int = int(pg) if pg else 1
-        if isinstance(extend, dict): sub_id = extend.get("tid", "")
-        else: sub_id = ""
-        if isinstance(filter, dict): sub_id = sub_id or filter.get("tid", "") or filter.get("fl", "")
+
+        sub_id = ""
+        if isinstance(extend, dict):
+            sub_id = str(extend.get("tid", "") or "")
+        if isinstance(filter, dict):
+            sub_id = sub_id or str(filter.get("tid", "") or filter.get("fl", "") or "")
+
+        # ==================== 数字分类（顶部独立标签） ====================
+        if str(tid).isdigit():
+            cate_id = str(tid)
+
+            res = self.api_req(f"movie/fengleidataShow/{cate_id}/{pg_int}/15/zx")
+            if not isinstance(res, dict):
+                res = {}
+
+            # 1. 直接有视频列表
+            movie_list = res.get('movieList', [])
+            if movie_list:
+                for item in movie_list:
+                    if not isinstance(item, dict):
+                        continue
+                    movie = item.get('movie', item)
+                    m3u8_url = movie.get('movieurl', '')
+                    if m3u8_url:
+                        enc = base64.b64encode(m3u8_url.encode('utf-8')).decode('utf-8')
+                        v_id = f"video_detail_direct${movie.get('id')}${enc}"
+                    else:
+                        v_id = f"video_detail${movie.get('id')}"
+                    videos.append({
+                        'vod_id': v_id,
+                        'vod_name': movie.get('title', ''),
+                        'vod_pic': self.get_proxy_url('image', movie.get('imgurl', '')),
+                        'vod_remarks': movie.get('duration', ''),
+                        'style': {'type': 'rect', 'ratio': 0.75}
+                    })
+                return {'list': videos, 'page': pg_int, 'pagecount': 99, 'limit': 20, 'total': 999}
+
+            # 2. 有子专题 cmList → 显示文件夹
+            cm_list = res.get('cmList', [])
+            if cm_list:
+                for cm in cm_list:
+                    videos.append({
+                        'vod_id': f"folder$movie${cm.get('id')}",
+                        'vod_name': cm.get('name', '专题'),
+                        'vod_pic': self.get_proxy_url('image', cm.get('imgurl', '') or ''),
+                        'vod_tag': 'folder',
+                        'vod_remarks': '专题',
+                        'style': {'type': 'rect', 'ratio': 0.75}
+                    })
+                return {'list': videos, 'page': 1, 'pagecount': 1, 'limit': 50, 'total': len(videos)}
+
+            return {'list': [], 'page': pg_int, 'pagecount': 1}
+
+        # ==================== 文件夹（专题） ====================
         if str(tid).startswith('folder$'):
             parts = str(tid).split('$')
+            if len(parts) < 3:
+                return {'list': [], 'page': 1, 'pagecount': 1}
             typ, zid = parts[1], parts[2]
+
             if typ == 'manhua':
                 res = self.api_req(f"manhua/moredata/{zid}/{pg_int}/15/time/hjm.ojbk")
                 records = res.get('records', []) if isinstance(res, dict) else []
                 for item in records:
-                    videos.append({'vod_id': f"comic${item.get('id')}", 'vod_name': item.get('title', ''), 'vod_pic': self.get_proxy_url('image', item.get('imgurl', '')), 'vod_remarks': f"共{item.get('zhangjieNum', 0)}话", 'style': {'type': 'rect', 'ratio': 0.75}})
+                    videos.append({
+                        'vod_id': f"comic${item.get('id')}",
+                        'vod_name': item.get('title', ''),
+                        'vod_pic': self.get_proxy_url('image', item.get('imgurl', '')),
+                        'vod_remarks': f"共{item.get('zhangjieNum', 0)}话",
+                        'style': {'type': 'rect', 'ratio': 0.75}
+                    })
             else:
-                res = self.api_req(f"movie/moredata/{zid}/{pg_int}/15/zx/hjm.ojbk")
+                res = self.api_req(f"movie/cmdata/{zid}/{pg_int}/15/zx")
                 records = res.get('list', []) if isinstance(res, dict) else []
-                prefix = 'anime' if typ == 'anime' else 'video_detail'
+                if not records:
+                    res = self.api_req(f"movie/moredata/{zid}/{pg_int}/15/zx/hjm.ojbk")
+                    records = res.get('list', []) if isinstance(res, dict) else []
                 for item in records:
                     movie = item.get('movie', item) if isinstance(item, dict) else {}
                     m3u8_url = movie.get('movieurl', '')
-                    v_id = f"{prefix}_direct${movie.get('id')}${base64.b64encode(m3u8_url.encode('utf-8')).decode('utf-8')}" if m3u8_url else f"{prefix}${movie.get('id')}"
-                    # ★ 竖版
-                    videos.append({'vod_id': v_id, 'vod_name': movie.get('title', ''), 'vod_pic': self.get_proxy_url('image', movie.get('imgurl', '')), 'vod_remarks': movie.get('duration', ''), 'style': {'type': 'rect', 'ratio': 0.75}})
+                    if m3u8_url:
+                        enc = base64.b64encode(m3u8_url.encode('utf-8')).decode('utf-8')
+                        v_id = f"video_detail_direct${movie.get('id')}${enc}"
+                    else:
+                        v_id = f"video_detail${movie.get('id')}"
+                    videos.append({
+                        'vod_id': v_id,
+                        'vod_name': movie.get('title', ''),
+                        'vod_pic': self.get_proxy_url('image', movie.get('imgurl', '')),
+                        'vod_remarks': movie.get('duration', ''),
+                        'style': {'type': 'rect', 'ratio': 0.75}
+                    })
             return {'list': videos, 'page': pg_int, 'pagecount': 99 if videos else pg_int, 'limit': 20, 'total': 999}
 
+        # ==================== 其他分类 ====================
         try:
             if tid == 'manhua':
                 if sub_id:
-                    cats = self.api_req('manhua/fenglei')
-                    now = next((x for x in cats if str(x.get('id')) == str(sub_id)), {}) if isinstance(cats, list) else {}
-                    if now.get('onetab') == 1 or now.get('name') == '推荐':
-                        sec = self.api_req(f"manhua/fengleidata/{sub_id}/hjm.ojbk")
-                        sections = sec if isinstance(sec, list) else (sec.get('list', []) if isinstance(sec, dict) else [])
-                        for s in sections:
-                            z = s.get('zhuti', s) if isinstance(s, dict) else {}
-                            lst = s.get('list', []) if isinstance(s, dict) else []
-                            pic = (lst[0].get('imgurl') if lst and isinstance(lst[0], dict) else '')
-                            videos.append({'vod_id': f"folder$manhua${z.get('id')}", 'vod_name': z.get('name', '推荐'), 'vod_pic': self.get_proxy_url('image', pic), 'vod_tag': 'folder', 'vod_remarks': '专题', 'style': {'type': 'rect', 'ratio': 0.75}})
-                        return {'list': videos, 'page': pg_int, 'pagecount': 1, 'limit': 20, 'total': len(videos)}
                     res = self.api_req(f"manhua/onetab/{sub_id}/{pg_int}/15/time/hjm.ojbk")
-                    records = res.get('records', []) if isinstance(res, dict) else (res.get('list', []) if isinstance(res, dict) else res)
+                    records = res.get('records', []) if isinstance(res, dict) else []
                 else:
                     res = self.api_req(f"manhua/everyday/{pg_int}/20/time")
-                    records = res.get('records', []) if isinstance(res, dict) else res
+                    records = res.get('records', []) if isinstance(res, dict) else []
                 for item in records:
-                    videos.append({'vod_id': f"comic${item.get('id')}", 'vod_name': item.get('title', ''), 'vod_pic': self.get_proxy_url('image', item.get('imgurl', '')), 'vod_remarks': f"共{item.get('zhangjieNum', 0)}话", 'style': {'type': 'rect', 'ratio': 0.75}})
+                    videos.append({
+                        'vod_id': f"comic${item.get('id')}",
+                        'vod_name': item.get('title', ''),
+                        'vod_pic': self.get_proxy_url('image', item.get('imgurl', '')),
+                        'vod_remarks': f"共{item.get('zhangjieNum', 0)}话",
+                        'style': {'type': 'rect', 'ratio': 0.75}
+                    })
 
             elif tid == 'book':
                 if not sub_id:
                     res = self.api_req(f"book/everyday/{pg_int}/20/time")
-                    records = res.get('records', []) if isinstance(res, dict) else res
+                    records = res.get('records', []) if isinstance(res, dict) else []
                 else:
                     res = self.api_req(f"book/md/xsmoredata/{sub_id}/{pg_int}/15/zx/hjm.ojbk")
                     records = res.get('records', []) or res.get('list', []) if isinstance(res, dict) else []
                 for item in records:
-                    videos.append({'vod_id': f"book${item.get('id')}", 'vod_name': item.get('title', ''), 'vod_pic': self.get_proxy_url('image', item.get('imgurl', '')), 'vod_remarks': f"共{item.get('zhangjieNum', 0)}章", 'style': {'type': 'rect', 'ratio': 0.75}})
-
-            elif tid == 'ysm':
-                res = self.api_req("manhua/ysm/hjm.ojbk")
-                records = res if isinstance(res, list) else (res.get('list', []) if isinstance(res, dict) else [])
-                for item in records:
-                    videos.append({'vod_id': f"ysm${item.get('id')}", 'vod_name': item.get('title', ''), 'vod_pic': self.get_proxy_url('image', item.get('imgurl', '')), 'vod_remarks': f"共{item.get('zhangjieNum', 0)}话", 'style': {'type': 'rect', 'ratio': 0.75}})
-
-            elif tid == 'anime' or tid == 'movie':
-                cate_id = sub_id
-                is_anime = (tid == 'anime')
-                api_route = "movie/fenglei_dm/hjm.ojbk" if is_anime else "movie/fenglei"
-
-                cache_list = getattr(self, 'anime_cats' if is_anime else 'movie_cats', [])
-                if not cache_list:
-                    cat_res = self.api_req(api_route)
-                    cache_list = cat_res if isinstance(cat_res, list) else []
-                    if is_anime: self.anime_cats = cache_list
-                    else: self.movie_cats = cache_list
-
-                if not cate_id:
-                    for i in cache_list:
-                        if i.get('name') not in ['全部', '推荐']:
-                            cate_id = str(i.get('id'))
-                            break
-                    if not cate_id: cate_id = "25" if is_anime else "1"
-
-                now_data = {}
-                for i in cache_list:
-                    if str(i.get('id')) == str(cate_id):
-                        now_data = i
-                        break
-
-                records = []
-                if now_data.get('showCm') == 0:
-                    cm_data = self.api_req(f"movie/fengleidataShow/{cate_id}/1/15/zx" + ("/hjm.ojbk" if is_anime else ""))
-                    cm_list = cm_data.get('cmList', []) if isinstance(cm_data, dict) else []
-                    if cm_list:
-                        cm_id = cm_list[0]['id']
-                        res = self.api_req(f"movie/cmdata/{cm_id}/{pg_int}/15/zx" + ("/hjm.ojbk" if is_anime else ""))
-                        records = res.get('list', []) if isinstance(res, dict) else []
-
-                elif now_data.get('isFirst') == 1:
-                    res = self.api_req(f"movie/fengleidata/{cate_id}" + ("/hjm.ojbk" if is_anime else ""))
-                    sections = res.get('movieList', []) if isinstance(res, dict) else []
-                    if now_data.get('name') == '推荐' or str(cate_id) in ['9', '120']:
-                        typ = 'anime' if is_anime else 'movie'
-                        for sec in sections:
-                            z = sec.get('zhuti', sec) if isinstance(sec, dict) else {}
-                            lst = sec.get('list', []) if isinstance(sec, dict) else []
-                            mv0 = (lst[0].get('movie', lst[0]) if lst and isinstance(lst[0], dict) else {})
-                            # ★ 竖版
-                            videos.append({'vod_id': f"folder${typ}${z.get('id')}", 'vod_name': z.get('name', '推荐'), 'vod_pic': self.get_proxy_url('image', mv0.get('imgurl', '')), 'vod_tag': 'folder', 'vod_remarks': '专题', 'style': {'type': 'rect', 'ratio': 0.75}})
-                        return {'list': videos, 'page': pg_int, 'pagecount': 1, 'limit': 20, 'total': len(videos)}
-                    start_idx = (pg_int - 1) * 3
-                    end_idx = pg_int * 3
-                    page_sections = sections[start_idx:end_idx]
-                    for sec in page_sections:
-                        for item in sec.get('list', []):
-                            records.append(item.get('movie', item))
-
-                else:
-                    res = self.api_req(f"movie/fengleidataShow/{cate_id}/{pg_int}/15/zx" + ("/hjm.ojbk" if is_anime else ""))
-                    records = res.get('movieList', []) if isinstance(res, dict) else (res if isinstance(res, list) else [])
-
-                for item in records:
-                    if not isinstance(item, dict): continue
-                    movie = item.get('movie', item)
-                    m3u8_url = movie.get('movieurl', '')
-
-                    prefix = "anime" if is_anime else "video_detail"
-                    if m3u8_url:
-                        enc_url = base64.b64encode(m3u8_url.encode('utf-8')).decode('utf-8')
-                        v_id = f"{prefix}_direct${movie.get('id')}${enc_url}"
-                    else:
-                        v_id = f"{prefix}${movie.get('id')}"
-
-                    # ★ 竖版
-                    videos.append({'vod_id': v_id, 'vod_name': movie.get('title', ''), 'vod_pic': self.get_proxy_url('image', movie.get('imgurl', '')), 'vod_remarks': movie.get('duration', ''), 'style': {'type': 'rect', 'ratio': 0.75}})
+                    videos.append({
+                        'vod_id': f"book${item.get('id')}",
+                        'vod_name': item.get('title', ''),
+                        'vod_pic': self.get_proxy_url('image', item.get('imgurl', '')),
+                        'vod_remarks': f"共{item.get('zhangjieNum', 0)}章",
+                        'style': {'type': 'rect', 'ratio': 0.75}
+                    })
 
             elif tid == 'tiktok':
                 res = self.api_req(f"tik/zuixin/{pg_int}/30/time/hjm.ojbk")
-                records = res.get('records', res.get('list', [])) if isinstance(res, dict) else res
+                records = res.get('records', res.get('list', [])) if isinstance(res, dict) else []
                 for idx, item in enumerate(records):
                     tik = item.get('dataTik', item)
-                    # ★ 竖版：原 0.56 统一改 0.75
-                    videos.append({'vod_id': f"tiktok${pg_int}${tik.get('id')}${idx}", 'vod_name': tik.get('title', ''), 'vod_pic': self.get_proxy_url('image', tik.get('imgurl', '')), 'vod_remarks': tik.get('duration', ''), 'style': {'type': 'rect', 'ratio': 0.75}, 'vod_player': 'short'})
+                    videos.append({
+                        'vod_id': f"tiktok${pg_int}${tik.get('id')}${idx}",
+                        'vod_name': tik.get('title', ''),
+                        'vod_pic': self.get_proxy_url('image', tik.get('imgurl', '')),
+                        'vod_remarks': tik.get('duration', ''),
+                        'style': {'type': 'rect', 'ratio': 0.75},
+                        'vod_player': 'short'
+                    })
 
             elif tid == 'live':
                 live_id = sub_id if sub_id else "10041"
                 res = self.api_req(f"local_live/fldata/{live_id}/{pg_int}/20")
-                records = res.get('list', []) if isinstance(res, dict) else (res.get('records', []) if isinstance(res, dict) else res)
+                records = res.get('list', []) if isinstance(res, dict) else []
                 for item in records:
-                    # ★ 竖版
-                    videos.append({'vod_id': f"video_live${item.get('stream')}", 'vod_name': item.get('title', item.get('username', '直播间')), 'vod_pic': item.get('snapshot', item.get('avatarUrl', '')), 'vod_remarks': "🔴 直播中" if item.get('isOnline') else "未开播", 'style': {'type': 'rect', 'ratio': 0.75}})
+                    videos.append({
+                        'vod_id': f"video_live${item.get('stream')}",
+                        'vod_name': item.get('title', item.get('username', '直播间')),
+                        'vod_pic': item.get('snapshot', item.get('avatarUrl', '')),
+                        'vod_remarks': "🔴 直播中" if item.get('isOnline') else "未开播",
+                        'style': {'type': 'rect', 'ratio': 0.75}
+                    })
 
             return {'list': videos, 'page': pg_int, 'pagecount': 99 if videos else pg_int, 'limit': 20, 'total': 999}
-        except Exception as e:
+        except:
             return {'list': [], 'page': pg_int, 'pagecount': 1}
 
     def searchContent(self, key, quick, pg="1"):
@@ -347,7 +350,6 @@ class Spider(BaseSpider):
             res_v = self.api_req(f"movie/searchv2/{p}/15/zx", data=payload)
             for item in (res_v.get('records', res_v.get('list', [])) if isinstance(res_v, dict) else []):
                 movie = item.get('movie', item)
-                # ★ 竖版
                 videos.append({'vod_id': f"video_detail${movie.get('id')}", 'vod_name': movie.get('title', ''), 'vod_pic': self.get_proxy_url('image', movie.get('imgurl', '')), 'vod_remarks': "视频", 'style': {'type': 'rect', 'ratio': 0.75}})
         except:
             pass
@@ -473,7 +475,8 @@ class Spider(BaseSpider):
                     tk = it.get('dataTik', it) if isinstance(it, dict) else {}
                     tid0 = str(tk.get('id', ''))
                     if tid0 and tid0 not in seen and tid0 not in avoid:
-                        seen.add(tid0); pool.append(it)
+                        seen.add(tid0)
+                        pool.append(it)
                 for rp in random.sample(range(1, max(2, pages + 1)), min(10, pages)) if pages > 1 else []:
                     if len(pool) >= 29: break
                     if str(rp) == str(pg_str): continue
@@ -485,7 +488,8 @@ class Spider(BaseSpider):
                         tk = it.get('dataTik', it) if isinstance(it, dict) else {}
                         tid0 = str(tk.get('id', ''))
                         if tid0 and tid0 not in seen and tid0 not in avoid:
-                            seen.add(tid0); pool.append(it)
+                            seen.add(tid0)
+                            pool.append(it)
                             if len(pool) >= 29: break
                 if len(pool) < 29:
                     avoid = set()
@@ -499,7 +503,8 @@ class Spider(BaseSpider):
                             tk = it.get('dataTik', it) if isinstance(it, dict) else {}
                             tid0 = str(tk.get('id', ''))
                             if tid0 and tid0 not in seen:
-                                seen.add(tid0); pool.append(it)
+                                seen.add(tid0)
+                                pool.append(it)
                                 if len(pool) >= 29: break
                 random.shuffle(pool)
                 ordered_records = ([clicked_item] if clicked_item else []) + pool[:29]
