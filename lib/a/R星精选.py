@@ -110,8 +110,6 @@ class Spider(BaseSpider):
     def homeContent(self, filter):
         classes = [
             {"type_name": "视频", "type_id": "movie"},
-            {"type_name": "漫画", "type_id": "manhua"},
-            {"type_name": "小说", "type_id": "book"},
             {"type_name": "直播", "type_id": "live"}
         ]
 
