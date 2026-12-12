@@ -79,7 +79,7 @@
       "key": "橙子短剧",
       "name": "🔞橙子短剧",
       "type": 3,
-      "api": "./a/橙子.py",
+      "api": "./a/橙果.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
