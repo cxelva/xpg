@@ -112,9 +112,6 @@ class Spider(BaseSpider):
             {"type_name": "视频", "type_id": "movie"},
             {"type_name": "漫画", "type_id": "manhua"},
             {"type_name": "小说", "type_id": "book"},
-            {"type_name": "有声漫", "type_id": "ysm"},
-            {"type_name": "动漫", "type_id": "anime"},
-            {"type_name": "抖涩", "type_id": "tiktok"},
             {"type_name": "直播", "type_id": "live"}
         ]
 
