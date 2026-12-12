@@ -14,6 +14,26 @@
       "filterable": 1,
       "ext": "./a/高清SEX国产.js"
     },
+	  {
+		  "key":"py_芒果AI",
+		  "name":"🔞芒果AV",
+		  "type":3,
+		  "api":"./a/芒果AI.py",
+		  "searchable":1,
+		  "quickSearch":1,
+		  "changeable":1,
+		  "timeout":60
+	  },
+	  	  {
+		  "key":"R星精选",
+		  "name":"🔞R星精选",
+		  "type":3,
+		  "api":"./a/R星精选.py",
+		  "searchable":1,
+		  "quickSearch":1,
+		  "changeable":1,
+		  "timeout":60
+	  },
          {
             "key": "花千骨AV",
             "name": "🔞花千骨AV",
