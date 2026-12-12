@@ -51,8 +51,11 @@ UA = ("Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36")
 TIMEOUT = 20
 
+# 不显示的分类（按名称过滤）
+EXCLUDE_CATES = {"AI短剧", "国产自拍", "主播网红", "欧美精品", "日本无码"}
+
 FALLBACK_CATES = [
-   ("6", "麻豆视频"), ("7", "91制片厂"), ("8", "天美传媒"),
+    ("6", "麻豆视频"), ("7", "91制片厂"), ("8", "天美传媒"),
     ("9", "蜜桃传媒"), ("10", "皇家华人"), ("11", "星空传媒"), ("12", "精东影业"),
 ]
 
@@ -240,6 +243,8 @@ class Spider(_BaseSpider):
                     r'href="/vodtype/(\d+)\.html"[^>]*>(.*?)</a>', home, re.S):
                 tid, name = m.group(1), _txt(m.group(2))
                 if not name or len(name) > 12 or tid in seen:
+                    continue
+                if name in EXCLUDE_CATES:
                     continue
                 seen.add(tid)
                 cates.append((tid, name))
