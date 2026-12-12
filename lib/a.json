@@ -63,16 +63,6 @@
       "filterable": 1,
       "changeable": 1
     },
-	   {
-      "key": "推特",
-      "name": "🔞推特",
-      "type": 3,
-      "api": "./a/推特APP.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
 	  {
       "key": "XMVideo",
       "name": "🔞熊猫视频",
@@ -120,6 +110,16 @@
       "name": "🔞禁果短剧",
       "type": 3,
       "api": "./a/禁果.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+	    {
+      "key": "推特",
+      "name": "🔞推特",
+      "type": 3,
+      "api": "./a/推特APP.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
