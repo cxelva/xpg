@@ -125,34 +125,6 @@
       "filterable": 1,
       "changeable": 1
     },
-	    {
-      "key": "8x8x_spider",
-      "name": "🔞8x8x 翻墙",
-      "type": 3,
-      "api": "./a/8x8x_spider.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-	   {
-   "key": "py_shaofu36",
-   "name": "🔞少妇喝了",
-   "type": 3,
-   "api": "./a/shaofu36.py",
-   "ext": ""
-  },
-    {
-      "key": "七区🦅",
-      "name": "🔞七区",
-      "type": 3,
-      "api": "./a/七区.py",
-      "searchable": 1,
-      "changeable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "playerType": 2
-    },
 	   {
       "key": "九九逍遥",
       "name": "🔞各国AV",
@@ -173,16 +145,6 @@
         "分类": "大陆&香港&台湾&美国&法国&英国&日本&韩国&德国&泰国&印度&意大利&西班牙&加拿大&其他"
       }
     },
-	 {
-            "key": "六速社区视频",
-            "name": "🔞蜜桃AV",
-            "type": 3,
-            "api": "./a/蜜桃AV.py",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1,
-            "changeable": 1
-        },
 	   {
       "key": "91黑料网",
       "name": "🔞91黑料网",
@@ -193,45 +155,7 @@
       "filterable": 1,
       "changeable": 1
     },
-	   {
-      "key": "91热爆",
-      "name": "🔞91热爆",
-      "type": 3,
-      "api": "./a/91热爆.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-	   {
-      "key": "丝袜乐土",
-      "name": "🔞丝袜乐土",
-      "type": 3,
-      "api": "./a/丝袜乐土.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-	      {
-      "key": "csp_黄色仓库1",
-      "name": "🔞私人专属",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "ext": {
-        "分类url": "https://xiangjiao.10010288.xyz/index.php/vod/type/id/{cateId}.html",
-        "分类": "无码中字$28#有码中字$29#国产视频$30#欧美高清$31#动漫剧情$32"
-      }
-    },
-	{
-      "key": "hlxzy",
-      "name": "🔞红色",
-      "type": 1,
-      "api": "https://www.heiliaozyapi.com/api.php/provide/vod/?ac=list",
-      "searchable": 1,
-      "filterable": 1
-    },
-    
+	
     {
       "key": "海外大秀",
       "name": "🔞海外大秀",
@@ -247,17 +171,6 @@
       "changeable": 0
     },
     {
-      "key": "七区11🦅",
-      "name": "🔞菠萝蜜",
-      "type": 3,
-      "api": "./a/七区.py",
-      "searchable": 1,
-      "changeable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "playerType": 2
-    },
-    {
       "key": "菜佬湿倾情奉献",
       "name": "🔞特供资源",
       "type": 3,
@@ -269,19 +182,6 @@
         "ratio": 1.7
       },
       "ext": "./a/菜鸟资源.json"
-    },
-    {
-      "key": "乱姐黑料",
-      "name": "🔞乱姐黑料",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "ext": {
-        "分类url": "https://seyo26.xyz/yy/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
-        "分类": "强奸乱伦$253#明星换脸$254#调教视频$258#女同性恋$259#电影解说$247#欧美视频$248#网曝事件$249#中文字幕$240#无码视频$241#明星淫梦$244#日韩专区$245#伦理三级$239#性感主播$238#国产视频$234#动漫视频$246#国产传媒$236#萝莉少女$263#口交颜射$246#乱伦中文$265#探花约炮$266#极品学妹$267#强奸中文$269#制服诱惑$270#调教中文$271"
-      }
     },
     {
       "key": "野鸡资源",
@@ -309,150 +209,23 @@
         "分类": "奥斯卡资源$119#野鸡资源$267#冷库资源$206#玉兔资源$302#155资源$244#国产精品$269#国产乱伦$322#日本无码$124#日本有码$123"
       }
     },
-    {
-      "key": "lebozy.com",
-      "name": "🔞乐播直连",
-      "type": 1,
-      "api": "https://lbapi9.com/api.php/provide/vod/",
-      "searchable": 1,
-      "changeable": 1,
-      "categories": [
-        "无码专区",
-        "欧美性爱",
-        "中文字幕",
-        "亚洲情色",
-        "国产主播",
-        "国产自拍",
-        "熟女人妻",
-        "强奸乱伦",
-        "巨乳美乳",
-        "制服诱惑",
-        "女同性恋",
-        "卡通动画",
-        "视频伦理",
-        "少女萝莉",
-        "重口色情",
-        "人兽性交"
-      ]
-    },
-    {
-      "key": "蜜桃AV",
-      "name": "🔞蜜桃AVx",
+	   {
+      "key": "8x8x_spider",
+      "name": "🔞8x8x 翻墙",
       "type": 3,
-      "api": "csp_XBPQ",
+      "api": "./a/8x8x_spider.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "ext": {
-        "请求头": "User-Agent$MOBILE_UA",
-        "编码": "UTF-8",
-        "数组": "<a&&</span></a>",
-        "链接": "href=\"&&\"",
-        "标题": "title=\"&&\"",
-        "图片": "data-src=\"&&\"",
-        "副标题": ">&&<span>",
-        "线路标题": "在线播放",
-        "简介": "alt=\"&&\"",
-        "搜索模式": "1",
-        "搜索url": "https://20260605bb-bnm.avriri01.top/index.php/vod/search/page/{pg}/wd/{wd}.html",
-        "分类url": "https://20260605bb-bnm.avriri01.top/index.php/vod/type/id/{cateId}/page/{catePg}.html",
-        "分类": "国产无码$guochanjingxuan#国产口爆$yazhoukoujiao#日韩无码$rihanwuma#阳台自拍$yangtaizipai#国产热门$yazhouqunjiao#海边偷拍$haibiantoupai#偷情车震$touqingchezhen#污污动漫$wuwudongman#拉拉群交$lalaqunjiao#Gay群交$gayqunjiao#欧美精选$oumeijingxuan#自慰手淫$ziweishouyin#N女群欢$nnvqunhuan#美臀诱惑$meitunyouhuo#麻豆传媒$madouchuanmei#天美传媒$tianmeichuanmei#皇家华人$huangjiahuaren#精东影业$jingdongyingye#起点传媒$qidianchuanmei#"
-      }
+      "changeable": 1
     },
-    {
-      "key": "超级精品",
-      "name": "🔞超级精品",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "searchable": 1,
-      "style": {
-        "ratio": 1.43
-      },
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "./a/超级精品.json"
-    },
-    {
-      "key": "小红薯APP.py",
-      "name": "🔞小红薯APP.py",
-      "type": 3,
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "api": "./a/小红薯APP.py",
-      "order_num": 5,
-      "ext": ""
-    },
-    {
-      "key": "七色谷",
-      "name": "🔞七色谷",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "searchable": 1,
-      "style": {
-        "ratio": 1.43
-      },
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "./a/七色谷.json"
-    },
-    {
-      "key": "魔法少女",
-      "name": "🔞魔法少女1",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "searchable": 1,
-      "style": {
-        "ratio": 1.43
-      },
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "./a/魔法少女.json"
-    },
-    {
-      "key": "偷拍自拍",
-      "name": "🔞偷拍自拍",
-      "type": 3,
-      "playerType": 2,
-      "api": "csp_XBPQ",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "./a/偷拍自拍.json"
-    },
-    {
-      "key": "成鸡思汉",
-      "name": "🔞成鸡思汉",
-      "type": 3,
-      "playerType": 2,
-      "api": "csp_XBPQ",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "./a/成鸡思汉.json"
-    },
-    {
-      "key": "✨盲盒✨",
-      "name": "🔞盲盒",
-      "type": 3,
-      "playerType": 2,
-      "api": "csp_XBPQ",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "./a/盲盒.json"
-    },
-    {
-      "key": "fullhd.py",
-      "name": "🔞fullhd.py",
-      "type": 3,
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "api": "./a/fullhd.py",
-      "order_num": 5,
-      "ext": ""
-    },
+	   {
+   "key": "py_shaofu36",
+   "name": "🔞少妇喝了  翻墙",
+   "type": 3,
+   "api": "./a/shaofu36.py",
+   "ext": ""
+  },
     {
       "key": "风欲熟女",
       "name": "🔞风欲熟女-翻墙",
@@ -473,53 +246,6 @@
       "api": "./a/不良.js"
     },
     {
-      "key": "爆料记者",
-      "name": "🔞爆料记者-翻墙",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": {
-        "请求头": "User-Agent$MOBILE_UA",
-        "编码": "UTF-8",
-        "主页url": "https://m7n8o9p0.bljz19.cc/gbook/",
-        "数组": "1click&&</div></div>",
-        "标题": "vod-txt\">*>&&<",
-        "图片": "data-original=\"&&\"",
-        "链接": "href=\"&&\"[替换:voddetail>>vodplay#.html>>-1-1.html]",
-        "分类url": "https://m7n8o9p0.bljz19.cc/vodtype/{cateId}/page/{catePg}.html;;z",
-        "分类数组": "<a&&/a>",
-        "分类标题": ">&&<",
-        "分类ID": "/vodtype/&&.html"
-      }
-    },
-    {
-      "key": "07b96ce7-0791-5f19-9321-ba6085145eef",
-      "name": "🔞91麻豆-翻墙",
-      "type": 0,
-      "api": "https://91md.me/api.php/provide/vod/at/xml/",
-      "searchable": 2,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "ddzy",
-      "name": "🔞滴滴-翻墙",
-      "type": 1,
-      "api": "https://api.ddapi.cc/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "vnzyz.com",
-      "name": "🔞越南直连-翻墙",
-      "type": 1,
-      "api": "https://vnzyz.com/api.php/provide/vod/?ac=list",
-      "searchable": 1,
-      "filterable": 1
-    },
-    {
       "key": "高清仓库",
       "name": "🔞高清仓库",
       "type": 3,
@@ -529,16 +255,6 @@
       "filterable": 1,
       "changeable": 1
     },
-	    {
-      "key": "萝莉岛",
-      "name": "🔞萝莉岛-翻墙",
-      "type": 3,
-      "api": "./a/萝莉岛app.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    }, 
     {
       "key": "19q.cc",
       "name": "🔞麻豆-翻墙",
