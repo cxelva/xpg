@@ -400,7 +400,7 @@ class Spider(BaseSpider):
             elif vod_id.startswith('anime_direct$') or vod_id.startswith('video_detail_direct$'):
                 parts = vod_id.split('$')
                 m3u8_url = base64.b64decode(parts[2]).decode('utf-8') if len(parts) > 2 else ""
-                vod['vod_play_from'] = 'R-Video'
+                vod['vod_play_from'] = '🔞甜片社'
                 vod['vod_play_url'] = f"Play${m3u8_url}"
                 vod['vod_player'] = 'video'
 
@@ -420,7 +420,7 @@ class Spider(BaseSpider):
                     if m3u8_url:
                         play_list.append(f"{c.get('name', '播放')}${m3u8_url}")
 
-                vod['vod_play_from'] = 'R-Video'
+                vod['vod_play_from'] = '🔞甜片社'
                 vod['vod_play_url'] = "#".join(play_list)
                 vod['vod_player'] = 'video'
 
