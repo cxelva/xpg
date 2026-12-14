@@ -22,41 +22,6 @@
         "url": "http://v.rbotv.cn"
       }
     },
-	   {
-      "key": "农民影视",
-      "name": "🍎壹米🔹蓝光",
-      "type": 3,
-      "api": "csp_Wwys",
-      "ext": "https://vip.wwgz.cn:5200"
-    },
-	  {
-            "key": "乐乐",
-            "name": "🍎乐乐🔹影视",
-            "type": 3,
-            "api": "csp_XBPQ",
-            "ext": {
-                "请求头": "User-Agent$MOBILE_UA",
-                "编码": "UTF-8",
-                "图片代理": "0",
-                "主页url": "http://www.leleyya.com/",
-                "首页": "120",
-                "起始页": "1",
-                "分类url": "http://www.leleyya.com/s/{cateId}/area/{area}/by/{by}/class/{class}/page/{catePg}/year/{year}.html;;mrcd0",
-                "分类": "电影$dianying#连续剧$lianxuju#综艺$zongyi#动漫$dongman#",
-                "影片类型": "&&</a >",
-                "状态": "",
-                "导演": "导演：&&</a >",
-                "主演": "主演：&&</a >",
-                "简介": "【友情提醒：请不要相信视频中的广告，以免上当受骗！】介绍剧情??+<p>&&</p >",
-                "线路数组": "<dt&&/dt>",
-                "线路标题": ">&&<",
-                "播放数组": "id=\"playlist&&</ul>",
-                "播放列表": "<a&&/a>",
-                "播放标题": ">&&<",
-                "播放链接": "play&&\">[替换:(>>-#,>>-#);>>.html]",
-                "播放链接前缀": "http://www.leleyya.com+get(\"&&?"
-            }
-        },
    {
       "key": "天涯",
       "name": "🍎天涯🔹蓝光",
@@ -306,7 +271,7 @@
        {
       "name": "🍎融融TV直播",
       "type": 1,
-      "url": "./zb.txt"
+      "url": "./zb1.txt"
     }
   ],
   "headers": [
