@@ -3,16 +3,9 @@
    "notice": "🍎欢迎使用小苹果影视 授权成功!",
   "warningText": "🍎小苹果影视提示：📢亲戚朋友试用，不要外传！",
   "sites": [
-    {
-      "key": "豆瓣",
-      "name": "🍎小苹果影视 此接口暂停更新，不要上当受骗，已经停用！",
-      "type": 3,
-      "api": "csp_Douban",
-      "searchable": 0
-    },
 	  	    {
       "key": "热播影视",
-      "name": "🍎热播🔹APP",
+      "name": "🍎小苹果影视 此接口暂停更新，不要上当受骗，已经停用！",
       "type": 3,
       "api": "csp_AppRJ",
       "searchable": 1,
