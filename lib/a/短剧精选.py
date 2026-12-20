@@ -114,19 +114,29 @@ class Spider(BaseSpider):
             return {}
 
     # ---------------- 图片 ----------------
+    # 该站图床 cdnr2.bahfn.cn 所有封面（含 .jpg/.jpeg/.html）返回的都是 base64 文本，
+    # 只是响应头伪装成 image/jpeg，直连必然黑图 → 全部走 localProxy 解码
     def img_url(self, url, img_type=1):
-        """imgurlType=2 时补 image/ 前缀；.html 结尾的图是 base64 裸图，走本地代理解码"""
         if not url:
             return ''
-        if img_type == 2 and isinstance(url, str) and '/image/' not in url:
+        url = str(url).strip()
+        if url.startswith('//'):
+            url = 'https:' + url
+        elif not url.startswith('http'):
+            url = 'https://cdnr2.bahfn.cn/' + url.lstrip('/')
+        if img_type == 2 and '/image/' not in url:
             url = url.replace('https://cdnr2.bahfn.cn/', 'https://cdnr2.bahfn.cn/image/')
-        if url.endswith('.html'):
-            enc = base64.b64encode(url.encode('utf-8')).decode('utf-8')
-            try:
-                return self.getProxyUrl() + "&action=image&url=" + urllib.parse.quote(enc)
-            except Exception:
-                return url
-        return url
+        return self.proxy_image(url)
+
+    def proxy_image(self, url):
+        try:
+            base = self.getProxyUrl()
+        except Exception:
+            base = ''
+        if not base:
+            return url
+        enc = base64.b64encode(url.encode('utf-8')).decode('utf-8')
+        return base + "&action=image&url=" + enc + "&ext=.jpg"
 
     # ---------------- 分类 ----------------
     FALLBACK_CATS = [
@@ -289,7 +299,19 @@ class Spider(BaseSpider):
             return {'parse': 0, 'url': id, 'header': self.headers}
         return {'parse': 0, 'url': id, 'header': self.headers}
 
-    # ---------------- 图片代理（.html 裸 base64 图） ----------------
+    # ---------------- 图片代理：把 base64 文本还原成真图片 ----------------
+    @staticmethod
+    def _mime_of(raw):
+        if raw[:3] == b'\xff\xd8\xff':
+            return "image/jpeg"
+        if raw[:8] == b'\x89PNG\r\n\x1a\n':
+            return "image/png"
+        if raw[:4] == b'GIF8':
+            return "image/gif"
+        if raw[8:12] == b'WEBP':
+            return "image/webp"
+        return "image/jpeg"
+
     def localProxy(self, param):
         action = param.get('action')
         try:
@@ -299,15 +321,24 @@ class Spider(BaseSpider):
             return [400, "text/plain", b"bad url"]
 
         try:
-            r = self.session.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15, verify=False)
+            r = self.session.get(url, headers={"User-Agent": "Mozilla/5.0", "Referer": self.site},
+                                 timeout=20, verify=False)
             body = r.content
 
-            if url.endswith('.html'):
-                text = body.decode('ascii', 'ignore').strip()
+            # 已经是真图片就直接给；否则按 base64 文本解码（该站封面全走这条路）
+            head = body[:16]
+            is_img = (head[:3] == b'\xff\xd8\xff' or head[:8] == b'\x89PNG\r\n\x1a\n'
+                      or head[:4] == b'GIF8' or head[8:12] == b'WEBP')
+            if not is_img:
+                text = re.sub(r'^data:image/[^;]+;base64,', '', body.decode('ascii', 'ignore').strip())
                 if re.match(r'^[A-Za-z0-9+/=\s]+$', text) and len(text) > 100:
-                    body = base64.b64decode(re.sub(r'\s+', '', text))
+                    try:
+                        body = base64.b64decode(re.sub(r'\s+', '', text))
+                    except Exception:
+                        pass
 
-            mime = "image/jpeg" if action == 'image' else "text/plain; charset=utf-8"
-            return [200, mime, body]
+            if action == 'image':
+                return [200, self._mime_of(body), body]
+            return [200, "text/plain; charset=utf-8", body]
         except Exception as e:
             return [500, "text/plain", str(e).encode('utf-8')]
