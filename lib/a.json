@@ -14,6 +14,15 @@
 		  "timeout":60
 	  },
 	   {
+            "key": "GetAV",
+            "name": "🔞GetAV",
+            "type": 3,
+            "api":"./a/GetAV.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+	   {
             "key": "18AV.py",
             "name": "🔞18AV",
             "type": 3,
