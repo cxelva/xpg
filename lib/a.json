@@ -70,16 +70,6 @@
 		  "changeable":1,
 		  "timeout":60
 	  },
-	  	  {
-		  "key":"R星精选",
-		  "name":"🔞R星精选",
-		  "type":3,
-		  "api":"./a/R星精选.py",
-		  "searchable":1,
-		  "quickSearch":1,
-		  "changeable":1,
-		  "timeout":60
-	  },
          {
             "key": "花千骨AV",
             "name": "🔞花千骨AV",
@@ -120,16 +110,6 @@
       "name": "🔞在线IPTV",
       "type": 3,
       "api": "./a/f05e3b39.js"
-    },
-	   {
-      "key": "ch黄果短剧",
-      "name": "🔞黄果短剧",
-      "type": 3,
-      "api": "./a/黄果.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
     },
 	  	   {
       "key": "橙子短剧",
