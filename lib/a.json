@@ -14,7 +14,7 @@
 		  "timeout":60
 	  },
 	  {
-            "key": "GetAV",
+            "key": "R星短剧",
             "name": "🔞R星短剧",
             "type": 3,
             "api":"./a/短剧精选.py",
@@ -36,15 +36,6 @@
             "name": "🔞GetAV",
             "type": 3,
             "api":"./a/GetAV.py",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-	   {
-            "key": "18AV.py",
-            "name": "🔞18AV",
-            "type": 3,
-            "api":"./a/18AV.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
