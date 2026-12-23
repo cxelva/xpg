@@ -433,7 +433,7 @@ class Spider(BaseSpider):
             "vod_pic": self._cover(pic),
             "vod_remarks": "",
             "vod_content": "",
-            "vod_play_from": "六区",
+            "vod_play_from": "🔞甜片社",
             "vod_play_url": ("正片$" + play) if play else "",
         }
 
