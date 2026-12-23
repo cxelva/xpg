@@ -23,6 +23,15 @@
             "filterable": 1
         },
 	   {
+            "key": "八区",
+            "name": "🔞精选AV",
+            "type": 3,
+            "api":"./a/八区.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+	   {
             "key": "杏吧",
             "name": "🔞杏吧",
             "type": 3,
