@@ -308,7 +308,7 @@ class Spider(BaseSpider):
             "vod_pic": self._cover(poster),
             "vod_remarks": remarks or ("共%d集" % len(lines)),
             "vod_content": content,
-            "vod_play_from": "七区",
+            "vod_play_from": "🔞甜片社",
             "vod_play_url": "#".join(lines),
         }
 
