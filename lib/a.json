@@ -113,15 +113,6 @@
             "quickSearch": 1,
             "filterable": 1
         },
-	   {
-            "key": "九区",
-            "name": "🔞九区618视频",
-            "type": 3,
-            "api":"./a/九区.py",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
 	  	  	 {
       "key": "✨高清SEX国产",
       "name": "🔞高清SEX国产",
