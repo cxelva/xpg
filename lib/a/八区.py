@@ -1,13 +1,18 @@
 # -*- coding: utf-8 -*-
 # [618视频 · 八区 独立版  更新于:2026-12-23]
 # 由「九区.py」中第八区（vod 区 / tid=66）单独提取而来
+#
 # 封面修复：
 #   1) 八区封面图在 zzzznnn.lkkwip.cn（部分在其他 cdn），内容是 XOR 加密图，
-#      且服务器对「带 Referer 的请求」直接返回 403。原来直接原样丢给播放器，
-#      既下不来也解不开，所以整块封面空白。
-#      现在统一走本脚本图片代理：不带 Referer 抓取 -> 自动识别 XOR/Base64 加密
-#      并还原 -> 嗅探真实 MIME -> 输出标准 JPEG。
-#   2) 详情页原来 vod_pic 恒为空，现在用列表封面回填，并可从详情页/播放页兜底提取。
+#      且服务器对「带 Referer 的请求」直接返回 403。
+#      现在统一走图片代理：不带 Referer 抓取 -> 自动识别 XOR/Base64 并还原
+#      -> 嗅探真实 MIME -> 输出标准 JPEG。
+#   2) 详情页原来 vod_pic 恒为空，现在用列表封面回填，并可从详情页兜底提取。
+#   3) 远程加载（GitHub / 网盘直链）时封面全空的问题：代理地址构造做了硬化，
+#      优先用客户端给的 proxyUrl，其次 com.github.catvod.Proxy，
+#      最后拼 proxy://do=py 并补上 siteKey（缺 siteKey 客户端会找不到实例 -> 404）。
+#      若该客户端代理始终不生效，可在配置的 ext 里写 {"cover":"data"}，
+#      封面会直接以 base64 内嵌返回，完全不走代理。
 import json
 import random
 import re
@@ -19,7 +24,7 @@ import base64
 import html as _html
 import urllib.request
 import urllib.error
-from urllib.parse import quote, unquote, urljoin
+from urllib.parse import quote, unquote
 
 try:
     from base.spider import Spider as BaseSpider
@@ -50,14 +55,13 @@ FALLBACK_TYPES = [("66", "全部")]
 COVER_XOR_KEY = b"2019ysapp7527"
 COVER_XOR_LEN = 100
 COVER_XOR5A_LEN = 16
+COVER_DATA_MAX = 600 * 1024     # 内嵌模式的大小上限
 
 # m3u8 分流域名（站点前端同一套逻辑：v.slice(v.indexOf("/m3u8/"))）
 SPLIT_HOSTS = ["6180011", "6180012", "6180013", "6180014", "6180015", "6180016", "6180017",
                "6180018", "6180019", "6180020", "6180021", "6180022", "6180023", "6180024",
                "6180025", "6180026", "6180027", "6180028", "6180029", "6180030", "6180031",
                "6180032", "6180033", "6180034", "6180035", "6180036", "6180037", "6180038", "6180039"]
-
-PLACEHOLDER_PIC = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQwIiB2aWV3Qm94PSIwIDAgMTAwIDE0MCI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNDAiIGZpbGw9IiMzYTMzYTMiLz48L3N2Zz4="
 
 
 class Spider(BaseSpider):
@@ -238,7 +242,6 @@ class Spider(BaseSpider):
                 continue
             seen.add(cid)
             cats.append((cid, name))
-        # 主分类排前面
         cats.sort(key=lambda x: 0 if x[0] == ZONE_TID else 1)
         return cats
 
@@ -321,16 +324,15 @@ class Spider(BaseSpider):
             pic = self._cover_from_html(html)
         if not name:
             name = self._text(self._first(r"<title>([^<]*)</title>", html)) or "视频"
-        vod = {
+        return {
             "vod_id": self._vod_id(href, pic),
             "vod_name": name,
             "vod_pic": self._cover(pic),
             "vod_remarks": "",
             "vod_content": "",
-            "vod_play_from": "甜片社",
+            "vod_play_from": "八区",
             "vod_play_url": ("正片$" + play) if play else "",
         }
-        return vod
 
     def _cover_from_html(self, html):
         if not html:
@@ -383,7 +385,7 @@ class Spider(BaseSpider):
             return {"parse": 0, "msg": "播放地址获取失败"}
         return {"parse": 0, "url": url, "header": {"User-Agent": UA}}
 
-    # ---------------- 封面（修复） ----------------
+    # ---------------- 封面 ----------------
 
     def _cover(self, url):
         url = str(url or "").strip()
@@ -395,7 +397,73 @@ class Spider(BaseSpider):
             url = "https:" + url
         if not url.startswith("http"):
             return ""
+        if self._cover_data():
+            b = self._cover_bytes(url)
+            if b and len(b) <= COVER_DATA_MAX:
+                return "data:image/jpeg;base64," + base64.b64encode(b).decode("ascii")
         return self._proxy_url({"type": "img", "url": quote(url, safe="")})
+
+    def _cover_bytes(self, url):
+        hit = self._img_cache.get(url)
+        if hit:
+            return hit[1]
+        raw = self._get_bytes(url) or self._get_bytes(url, referer=SITE_DOMAINS[0] + "/")
+        img = self._decode_img(raw)
+        if img:
+            if len(self._img_cache) > 80:
+                self._img_cache.clear()
+            self._img_cache[url] = (self._img_mime(img), img)
+        return img
+
+    # ---------------- 代理地址 ----------------
+
+    def _proxy_url(self, params):
+        """尽最大可能构造出客户端能识别的图片代理地址。
+
+        远程加载（GitHub / 网盘直链）环境下各客户端能力不同：
+        有的给 self.proxyUrl，有的只给 com.github.catvod.Proxy，
+        有的都没有、只能拼 proxy://do=py —— 此时必须带 siteKey，
+        否则客户端定位不到本实例，封面请求 404，封面就会整块空白。
+        """
+        net = getattr(self, "net", None)
+        if net is not None and hasattr(self, "proxyUrl"):
+            for args in ((params, True), (params,)):
+                try:
+                    u = self.proxyUrl(*args)
+                    if u:
+                        return str(u)
+                except Exception:
+                    pass
+        sk = quote(self._site_key(), safe="")
+        qs = "&".join("%s=%s" % (k, quote(str(v), safe="")) for k, v in params.items())
+        try:
+            from com.github.catvod import Proxy as _CP
+            base = str(_CP.getUrl(True) or "")
+            if base:
+                if not base.endswith("/proxy"):
+                    base = base.rstrip("/") + "/proxy"
+                return base + "?do=py&siteKey=" + sk + "&" + qs
+        except Exception:
+            pass
+        if sk:
+            return "proxy://do=py&siteKey=" + sk + ("&" + qs if qs else "")
+        return "proxy://do=py" + ("&" + qs if qs else "")
+
+    def _site_key(self):
+        for attr in ("siteKey", "site_key", "key"):
+            v = getattr(self, attr, "")
+            if v:
+                return str(v)
+        opt = self.options if isinstance(self.options, dict) else {}
+        for k in ("siteKey", "key"):
+            if opt.get(k):
+                return str(opt[k])
+        return ""
+
+    def _cover_data(self):
+        """ext 写 {"cover":"data"} 时封面直接 base64 内嵌，不走代理。"""
+        opt = self.options if isinstance(self.options, dict) else {}
+        return str(opt.get("cover") or "").lower() == "data"
 
     # ---------------- 代理 ----------------
 
@@ -418,25 +486,12 @@ class Spider(BaseSpider):
             url = self._unwrap_url(params.get("url") or "")
             if not url:
                 return [404, "text/plain", ""]
-            hit = self._img_cache.get(url)
-            if hit:
-                return [200, hit[0], self._img_stream(hit[1]),
-                        {"User-Agent": UA, "Cache-Control": "max-age=86400"}]
-            # 关键：先不带 Referer（lkkwip 带 Referer 会 403），失败再带 Referer 重试
-            raw = self._get_bytes(url)
-            if not raw:
-                raw = self._get_bytes(url, referer=SITE_DOMAINS[0] + "/")
-            if not raw:
-                return [404, "text/plain", ""]
-            img = self._decode_img(raw)
+            img = self._cover_bytes(url)
             if not img:
                 return [404, "text/plain", ""]
             mime = self._img_mime(img)
             if not mime:
                 return [404, "text/plain", ""]
-            if len(self._img_cache) > 80:
-                self._img_cache.clear()
-            self._img_cache[url] = (mime, img)
             return [200, mime, self._img_stream(img),
                     {"User-Agent": UA, "Cache-Control": "max-age=86400"}]
         return [404, "text/plain", ""]
@@ -447,13 +502,12 @@ class Spider(BaseSpider):
             return b""
         if self._img_mime(raw):
             return raw
-        cands = []
-        # XOR：前 N 字节与固定 key 异或
-        cands.append(self._xor(raw, COVER_XOR_LEN, COVER_XOR_KEY))
-        cands.append(self._xor(raw, COVER_XOR5A_LEN, b"\x5a"))
-        # Base64 包裹
+        cands = [
+            self._xor(raw, COVER_XOR_LEN, COVER_XOR_KEY),   # lkkwip：前 100 字节
+            self._xor(raw, COVER_XOR5A_LEN, b"\x5a"),       # yidi.la：前 16 字节
+        ]
         try:
-            cands.append(base64.b64decode(re.sub(rb"\s", b"", raw)))
+            cands.append(base64.b64decode(re.sub(rb"\s", b"", raw)))   # 2thewash 类
         except Exception:
             pass
         for c in cands:
@@ -503,27 +557,6 @@ class Spider(BaseSpider):
             except Exception:
                 pass
         return data
-
-    def _proxy_url(self, params):
-        net = getattr(self, "net", None)
-        if net is not None and hasattr(self, "proxyUrl"):
-            try:
-                return self.proxyUrl(params, True)
-            except Exception:
-                pass
-        if params.get("type") == "img":
-            try:
-                from com.github.catvod import Proxy as _CP
-                base = str(_CP.getUrl(True))
-                if not base.endswith("/proxy"):
-                    base = base.rstrip("/") + "/proxy"
-                sk = quote(str(getattr(self, "siteKey", "")), safe="")
-                qs = "&".join("%s=%s" % (k, quote(str(v), safe="")) for k, v in params.items())
-                return base + "?do=py&siteKey=" + sk + "&" + qs
-            except Exception:
-                pass
-        qs = "&".join("%s=%s" % (k, quote(str(v), safe="")) for k, v in params.items())
-        return "proxy://do=py" + ("&" + qs if qs else "")
 
     # ---------------- 网络 ----------------
 
