@@ -270,7 +270,7 @@ class Spider(BaseSpider):
         vod['vod_content'] = movie.get('miaoshu') or '暂无简介'
         vod['vod_remarks'] = f"共{len(juji)}集" if juji else (movie.get('duration') or '')
         vod['vod_year'] = (movie.get('creatTime') or '')[:4]
-        vod['vod_area'] = '短剧'
+        vod['vod_area'] = '🔞甜片社'
 
         play_list = []
         for idx, ep in enumerate(juji, 1):
@@ -288,7 +288,7 @@ class Spider(BaseSpider):
             play_list.append(f"正片${movie['movieurl']}")
 
         if play_list:
-            vod['vod_play_from'] = '短剧'
+            vod['vod_play_from'] = '🔞甜片社'
             vod['vod_play_url'] = '#'.join(play_list)
             vod['vod_player'] = 'video'
         return {'list': [vod]}
