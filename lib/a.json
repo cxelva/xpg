@@ -40,6 +40,61 @@
             "quickSearch": 1,
             "filterable": 1
         },
+	  {
+            "key": "二区",
+            "name": "🔞精选AV3",
+            "type": 3,
+            "api":"./a/二区.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+	  {
+            "key": "三区",
+            "name": "🔞精选AV4",
+            "type": 3,
+            "api":"./a/三区.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+	  {
+            "key": "四区",
+            "name": "🔞精选AV5",
+            "type": 3,
+            "api":"./a/四区.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+	  {
+            "key": "五区",
+            "name": "🔞精选AV6",
+            "type": 3,
+            "api":"./a/五区.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+	  {
+            "key": "六区",
+            "name": "🔞精选AV7",
+            "type": 3,
+            "api":"./a/六区.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+	  {
+            "key": "九区",
+            "name": "🔞精选AV8",
+            "type": 3,
+            "api":"./a/九区.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+	  
 	   {
             "key": "杏吧",
             "name": "🔞杏吧",
