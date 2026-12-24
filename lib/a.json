@@ -94,7 +94,15 @@
             "quickSearch": 1,
             "filterable": 1
         },
-	  
+	   {
+            "key": "瓜刮乐",
+            "name": "🔞瓜刮乐",
+            "type": 3,
+            "api":"./a/瓜刮乐.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
 	   {
             "key": "杏吧",
             "name": "🔞杏吧",
