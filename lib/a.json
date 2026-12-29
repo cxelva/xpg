@@ -13,6 +13,15 @@
 		  "changeable":1,
 		  "timeout":60
 	  },
+	   {
+            "key": "久久",
+            "name": "🔞久久",
+            "type": 3,
+            "api":"./a/久久.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
 	  {
             "key": "R星短剧",
             "name": "🔞R星短剧",
