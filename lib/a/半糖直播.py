@@ -2027,7 +2027,7 @@ def _purify_body(text):
 
 def _brand_content(body, site_url):
     lines = []
-    lines.append("影视交流群: @channel")
+    lines.append("不要上当受骗！")
     lines.append("当前主站: " + site_url)
     lines.append("━" * 28)
     if body:
@@ -2188,8 +2188,8 @@ class Spider(SpiderBase):
         super(Spider, self).__init__()
         self.siteName = SITE_NAME
         self.siteUrl = STATIC_HOSTS[2].rstrip("/")
-        self.tgGroup = "https://t.me/channel"
-        self.brandActor = "TG群: @channel"
+        self.tgGroup = "不要上当受骗！"
+        self.brandActor = "不要上当受骗！"
         self.brandDirector = "影视"
         self._ua = UA_DART
         self.options = {}
