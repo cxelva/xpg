@@ -13,6 +13,11 @@
 #      最后拼 proxy://do=py 并补上 siteKey（缺 siteKey 客户端会找不到实例 -> 404）。
 #      若该客户端代理始终不生效，可在配置的 ext 里写 {"cover":"data"}，
 #      封面会直接以 base64 内嵌返回，完全不走代理。
+#   4) 2026-12-30 再修复：OK影视 / FongMi 这类客户端根本不把 proxy://do=py
+#      交给图片加载器，封面依旧整块空白。改为脚本内部起一个 127.0.0.1
+#      的图片服务（单例、随机端口），封面字段直接返回
+#      http://127.0.0.1:<port>/img?url=<原图地址>，由本服务抓取+解密后下发。
+#      实测未带 Referer 抓取 -> XOR 前 100 字节 / XOR 前 16 字节 / Base64 均可还原。
 import json
 import random
 import re
@@ -21,10 +26,11 @@ import ssl
 import gzip
 import zlib
 import base64
+import threading
 import html as _html
 import urllib.request
 import urllib.error
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, parse_qs, parse_qsl, urlparse
 
 try:
     from base.spider import Spider as BaseSpider
@@ -36,8 +42,14 @@ except Exception:
         def localProxy(self, params):
             return [404, "text/plain", ""]
 
+# 本机图片服务（进程内单例）：OK影视 / FongMi 不认 proxy://do=py 封面，
+# 必须给出真正的 http 地址，所以脚本自己监听 127.0.0.1 下发解密后的图片。
+_IMG_SRV = {"srv": None, "base": ""}
+_IMG_LOCK = threading.Lock()
+
 NAME = "618视频八区"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+MOBILE_UA = "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
 PAGE_SIZE = 16
 CACHE_TTL = 300
 
@@ -401,13 +413,89 @@ class Spider(BaseSpider):
             b = self._cover_bytes(url)
             if b and len(b) <= COVER_DATA_MAX:
                 return "data:image/jpeg;base64," + base64.b64encode(b).decode("ascii")
+        # 首选：本机图片服务给的真实 http 地址（OK影视 / FongMi 只认这种）
+        base = self._ensure_img_server()
+        if base:
+            return base + "/img?url=" + quote(url, safe="")
         return self._proxy_url({"type": "img", "url": quote(url, safe="")})
+
+    def _ensure_img_server(self):
+        """起一个 127.0.0.1 图片服务，封面直接给 http 地址。
+
+        OK影视 / FongMi 这类客户端不会把 proxy://do=py 交给图片加载器，
+        封面就会整块空白；这里自己监听一个随机端口返回解码后的图片。
+        """
+        if _IMG_SRV["base"]:
+            return _IMG_SRV["base"]
+        with _IMG_LOCK:
+            if _IMG_SRV["base"]:
+                return _IMG_SRV["base"]
+            try:
+                from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+                spider = self
+
+                class _ImgHandler(BaseHTTPRequestHandler):
+                    protocol_version = "HTTP/1.1"
+
+                    def _serve(self):
+                        try:
+                            qs = parse_qs(urlparse(self.path).query)
+                            u = (qs.get("url") or [""])[0]
+                            if not u:
+                                self.send_error(400)
+                                return
+                            res = spider._do_proxy({"type": "img", "url": u})
+                            if isinstance(res, (list, tuple)) and len(res) >= 3:
+                                code, ctype, body = res[0], res[1], res[2]
+                            else:
+                                code, ctype, body = 404, "text/plain", b""
+                            if hasattr(body, "read"):
+                                body = body.read()
+                            if isinstance(body, str):
+                                body = body.encode("utf-8")
+                            body = body or b""
+                            code = int(code or 200)
+                            self.send_response(code)
+                            self.send_header("Content-Type", ctype or "application/octet-stream")
+                            self.send_header("Content-Length", str(len(body)))
+                            self.send_header("Access-Control-Allow-Origin", "*")
+                            self.send_header("Cache-Control",
+                                             "max-age=86400" if code == 200 else "no-store")
+                            self.end_headers()
+                            if self.command != "HEAD":
+                                self.wfile.write(body)
+                        except Exception:
+                            try:
+                                self.send_error(500)
+                            except Exception:
+                                pass
+
+                    def do_GET(self):
+                        self._serve()
+
+                    def do_HEAD(self):
+                        self._serve()
+
+                    def log_message(self, *args):
+                        pass
+
+                srv = ThreadingHTTPServer(("127.0.0.1", 0), _ImgHandler)
+                srv.daemon_threads = True
+                threading.Thread(target=srv.serve_forever, daemon=True).start()
+                _IMG_SRV["srv"] = srv
+                _IMG_SRV["base"] = "http://127.0.0.1:%d" % srv.server_address[1]
+            except Exception:
+                _IMG_SRV["base"] = ""
+        return _IMG_SRV["base"]
 
     def _cover_bytes(self, url):
         hit = self._img_cache.get(url)
         if hit:
             return hit[1]
-        raw = self._get_bytes(url) or self._get_bytes(url, referer=SITE_DOMAINS[0] + "/")
+        raw = (self._get_bytes(url)
+               or self._get_bytes(url, referer=SITE_DOMAINS[0] + "/")
+               or self._get_bytes(url, scheme="http")
+               or self._get_bytes(url, ua=MOBILE_UA))
         img = self._decode_img(raw)
         if img:
             if len(self._img_cache) > 80:
@@ -475,8 +563,12 @@ class Spider(BaseSpider):
 
     def _do_proxy(self, params):
         if isinstance(params, str):
+            s = params.strip()
             try:
-                params = json.loads(params)
+                if s.startswith("{"):
+                    params = json.loads(s)
+                else:
+                    params = dict(parse_qsl(s.lstrip("?")))
             except Exception:
                 return [404, "text/plain", ""]
         if not isinstance(params, dict):
@@ -629,20 +721,24 @@ class Spider(BaseSpider):
             self._cache_time[ck] = time.time()
         return txt
 
-    def _get_bytes(self, url, referer=None):
+    def _get_bytes(self, url, referer=None, ua=None, scheme=None):
         if not url:
             return b""
+        u = str(url)
+        if scheme:
+            u = re.sub(r"^https?://", scheme + "://", u)
         try:
             ctx = ssl.create_default_context()
             ctx.check_hostname = False
             ctx.verify_mode = ssl.CERT_NONE
             _op = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx))
-            headers = {"User-Agent": UA,
+            headers = {"User-Agent": ua or UA,
                        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
                        "Accept-Language": "zh-CN,zh;q=0.9"}
+            # 该图床对「带 Referer」的请求会 403，所以只有显式传入才带
             if referer:
                 headers["Referer"] = referer
-            req = urllib.request.Request(url, headers=headers)
+            req = urllib.request.Request(u, headers=headers)
             with _op.open(req, timeout=15) as resp:
                 return resp.read()
         except Exception:
