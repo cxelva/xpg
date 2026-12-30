@@ -297,6 +297,16 @@
       }
     },
 	   {
+      "key": "花街影院",
+      "name": "🔞花街影院 翻墙",
+      "type": 3,
+      "api": "./a/花街影院.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+	   {
       "key": "8x8x_spider",
       "name": "🔞8x8x 翻墙",
       "type": 3,
