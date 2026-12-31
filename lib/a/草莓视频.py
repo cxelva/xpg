@@ -204,6 +204,7 @@ class Spider(_Base):
         self._ts = "https://segs.jzxfay.com"
         self._pic = "https://mmt.maimaitom.com"
         self._proxy_base_url = None
+        self._play_pick = None
         self._ok = False
 
     def getName(self):
@@ -213,7 +214,67 @@ class Spider(_Base):
         return ""
 
     def getProxyUrl(self):
-        return self._proxy_root() + "?do=py"
+        """返回本壳真正能用的本地代理前缀。
+
+        蜂蜜/OK影视(FongMi):  http://127.0.0.1:<port>/proxy?do=py
+        Pyramid 系(甜片社...): http://127.0.0.1:<port>?do=py   ← 没有 /proxy 段
+        优先问基类要，拿不到再按端口扫描兜底。
+        """
+        cands = self._proxy_candidates()
+        return cands[0] if cands else self._proxy_root() + "?do=py"
+
+    def _proxy_candidates(self):
+        out = []
+
+        def add(u):
+            if not u:
+                return
+            u = str(u).strip()
+            if not u.startswith("http"):
+                return
+            if "do=py" not in u:
+                u = u + ("&" if "?" in u else "?") + "do=py"
+            if u not in out:
+                out.append(u)
+
+        # 1) 壳子自带实现（最准）
+        try:
+            base = _Base.getProxyUrl(self)
+            if isinstance(base, str) and base.startswith("http"):
+                add(base)
+                if "/proxy?" in base:
+                    add(base.replace("/proxy?", "/proxy/x.m3u8?"))
+        except Exception:
+            pass
+        # 2) 蜂蜜传统写法：扫描端口 + /proxy/x.m3u8
+        root = self._proxy_root()
+        add(root + "?do=py")
+        # 3) Pyramid 根路径写法：扫描端口 + 直接 ?do=py
+        if "/proxy" in root:
+            host = root.split("/proxy")[0]
+            add(host + "/?do=py")
+            add(host + "?do=py")
+        return out
+
+    def _play_url(self, enc):
+        """把密文 m3u8 包成本壳可用代理地址；首次会逐个探测哪个前缀真能 200。"""
+        q = urllib.parse.quote(enc, safe="")
+        cands = self._proxy_candidates()
+        if self._play_pick is None:
+            for base in cands:
+                u = "%s&url=%s" % (base, q)
+                try:
+                    req = urllib.request.Request(u, headers={"User-Agent": self.UA})
+                    with urllib.request.urlopen(req, timeout=8, context=self._ssl) as r:
+                        code = getattr(r, "status", 200) or r.getcode()
+                        head = r.read(400).decode("utf-8", "replace")
+                    if code == 200 and "#EXTM3U" in head:
+                        self._play_pick = base
+                        break
+                except Exception:
+                    continue
+        base = self._play_pick or (cands[0] if cands else self._proxy_root() + "?do=py")
+        return "%s&url=%s" % (base, q)
 
     def _proxy_root(self):
         """自动识别本机壳子实际监听的代理端口。
@@ -553,10 +614,10 @@ class Spider(_Base):
         if not id:
             return {"parse": 0, "url": "", "header": {}}
         url = str(id).strip()
-        if "proxy?do=py" in url or "/proxy?do=py" in url:
+        if "do=py" in url and "url=" in url:
             play = url
         else:
-            play = "%s?do=py&url=%s" % (self._proxy_root(), urllib.parse.quote(url, safe=""))
+            play = self._play_url(url)
         return {
             "parse": 0,
             "jx": 0,
