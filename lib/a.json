@@ -14,15 +14,6 @@
 		  "timeout":60
 	  },
 	   {
-            "key": "草莓视频",
-            "name": "🔞草莓视频",
-            "type": 3,
-            "api":"./a/草莓视频.py",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-	   {
             "key": "久久",
             "name": "🔞久久",
             "type": 3,
@@ -126,6 +117,15 @@
             "name": "🔞半糖直播",
             "type": 3,
             "api":"./a/半糖直播.py",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+	  {
+            "key": "草莓视频",
+            "name": "🔞草莓视频",
+            "type": 3,
+            "api":"./a/草莓视频.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
